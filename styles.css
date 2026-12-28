@@ -160,6 +160,11 @@ textarea { width: 100%; min-height: 200px; padding: 12px; margin: 14px 0; }
 .ext-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
 .ext-card + .ext-card { border-left: 1px solid var(--line); }
 .ext-head { gap: 14px; margin-bottom: 18px; }
+.ext-bottom { display: flex; flex-direction: column; gap: 14px; }
+.ext-actions { display: flex; align-items: center; min-height: 37px; flex-wrap: wrap; gap: 8px; }
+.ext-install { background: var(--accent); border-color: transparent; color: white; }
+.ext-install:hover { background: #2f3fb6; color: white; border-color: transparent; }
+.ext-status { font-size: 13px; color: var(--muted); }
 .ext-foot { font-size: 13px; flex-wrap: wrap; }
 .provenance { display: flex; gap: 22px; align-items: center; margin-bottom: 60px; padding: 26px 30px; border-radius: 14px; background: #e9ecfa; }
 .provenance svg { width: 32px; height: 32px; color: var(--accent); }
