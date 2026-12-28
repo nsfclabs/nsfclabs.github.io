@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MCPGuard Privacy Policy — NSFC Labs</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2.5" width="3" height="11" rx="1.2" fill="#FFFFFF"/>
+            <rect x="7" y="4.5" width="3" height="9" rx="1.2" fill="#99F6E4"/>
+            <rect x="12" y="7.5" width="2.5" height="6" rx="1.1" fill="#FDE68A"/>
+          </svg>
+        </span>
+        <span>NSFC Labs</span>
+      </a>
+      <a class="nav-cta" href="/">Back to Portal</a>
+    </div>
+  </header>
+
+  <main class="policy-wrap">
+    <a class="back-link" href="/#browser-tools">&larr; NSFC Labs Browser Extensions</a>
+    <div class="kicker">Privacy Policy</div>
+    <h1>MCPGuard — Offline MCP Security Auditor</h1>
+    <p class="policy-meta">Effective Date: December 27, 2026 &middot; Add-on ID: <code>mcpguard@nsfc.app</code> &middot; Contact: <a href="mailto:support@nsfc.app">support@nsfc.app</a></p>
+
+    <article class="policy-card">
+      <h2>1. Zero Data Collection &amp; Zero Network Activity</h2>
+      <p>MCPGuard v1.0 audits all <code>mcp.json</code>, <code>claude_desktop_config.json</code>, <code>.cursor/mcp.json</code>, and MCP <code>tools/list</code> payloads <strong>100% locally inside your browser</strong>:</p>
+      <ul>
+        <li>MCPGuard makes <strong>zero external network requests</strong> and never transmits configs, tool schemas, API keys, or audit findings to any external server.</li>
+        <li>MCPGuard requests only <code>storage</code> permission (zero host permissions) and cannot read webpages, open tabs, or browsing history.</li>
+        <li>MCPGuard contains zero analytics, zero telemetry, and zero third-party scripts.</li>
+      </ul>
+
+      <h2>2. Client-Side Encrypted Baseline Vault</h2>
+      <p>Pinned MCP baselines are saved locally in <code>storage.local</code>. Optional encrypted baseline exports use native Web Crypto APIs (<code>PBKDF2-SHA256</code>, 310,000 iterations + <code>AES-256-GCM</code>) strictly on your device.</p>
+
+      <h2>3. Data Deletion &amp; Contact</h2>
+      <p>Uninstalling MCPGuard immediately deletes all locally stored baselines from your browser profile. For privacy or security inquiries, contact <a href="mailto:support@nsfc.app">support@nsfc.app</a>.</p>
+    </article>
+  </main>
+</body>
+</html>

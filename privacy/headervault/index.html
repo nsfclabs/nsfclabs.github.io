@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HeaderVault Privacy Policy — NSFC Labs</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2.5" width="3" height="11" rx="1.2" fill="#FFFFFF"/>
+            <rect x="7" y="4.5" width="3" height="9" rx="1.2" fill="#99F6E4"/>
+            <rect x="12" y="7.5" width="2.5" height="6" rx="1.1" fill="#FDE68A"/>
+          </svg>
+        </span>
+        <span>NSFC Labs</span>
+      </a>
+      <a class="nav-cta" href="/">Back to Portal</a>
+    </div>
+  </header>
+
+  <main class="policy-wrap">
+    <a class="back-link" href="/#browser-tools">&larr; NSFC Labs Browser Extensions</a>
+    <div class="kicker">Privacy Policy</div>
+    <h1>HeaderVault — Private MV3 Header Studio</h1>
+    <p class="policy-meta">Effective Date: December 27, 2026 &middot; Add-on ID: <code>headervault@nsfc.app</code> &middot; Contact: <a href="mailto:support@nsfc.app">support@nsfc.app</a></p>
+
+    <article class="policy-card">
+      <h2>1. Zero Data Collection &amp; Zero Network Activity</h2>
+      <p>HeaderVault v1.0 executes <strong>100% locally</strong> inside your browser and makes <strong>zero external network requests</strong>:</p>
+      <ul>
+        <li>HeaderVault never collects, logs, transmits, sells, or shares visited URLs, HTTP request or response headers, cookies, authorization tokens, or browsing history.</li>
+        <li>HeaderVault contains zero analytics SDKs, zero tracking pixels, zero advertisements, and zero remote code loading.</li>
+        <li>All header profiles, CORS rules, redirects, and preferences are stored solely in your browser's local extension storage (<code>storage.local</code>).</li>
+      </ul>
+
+      <h2>2. Scoped Optional Host Permissions</h2>
+      <p>HeaderVault declares <code>optional_host_permissions</code> (<code>*://*/*</code>) rather than requesting blanket access to all websites on install. Host access is requested dynamically only for the specific domains you add to active profiles when you click <strong>Grant access</strong>, and is used solely by the browser's native Manifest V3 <code>declarativeNetRequest</code> engine.</p>
+
+      <h2>3. Client-Side Encrypted Backups</h2>
+      <p>Optional encrypted profile vault exports (<code>.hvault.json</code>) use your browser's Web Crypto API (<code>PBKDF2-SHA256</code> with 310,000 iterations and <code>AES-256-GCM</code>) strictly on your device. Neither your passphrase nor your exported file ever leaves your computer.</p>
+
+      <h2>4. Data Deletion &amp; Contact</h2>
+      <p>Uninstalling HeaderVault immediately removes all locally stored profiles from your browser profile. For privacy or security inquiries, contact <a href="mailto:support@nsfc.app">support@nsfc.app</a>.</p>
+    </article>
+  </main>
+</body>
+</html>

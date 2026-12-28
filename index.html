@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NSFC Labs — Pharmaceutical Exclusivity MCP APIs &amp; Local Developer Tools</title>
+  <meta name="description" content="NSFC Labs builds hosted pharmaceutical patent cliff, Medicare IRA &amp; regulatory exclusivity MCP servers and local-first Manifest V3 browser developer tools." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2.5" width="3" height="11" rx="1.2" fill="#FFFFFF"/>
+            <rect x="7" y="4.5" width="3" height="9" rx="1.2" fill="#99F6E4"/>
+            <rect x="12" y="7.5" width="2.5" height="6" rx="1.1" fill="#FDE68A"/>
+          </svg>
+        </span>
+        <span>NSFC Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#pharma-mcp">Pharma MCP</a>
+        <a href="#browser-tools">Browser Tools</a>
+        <a href="/privacy">Privacy</a>
+        <a href="mailto:support@nsfc.app">Support</a>
+      </nav>
+      <a class="nav-cta" href="https://apify.com/nsfclabs" target="_blank" rel="noopener">Apify Store &nearr;</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="kicker">NSFC Labs · Developer &amp; Data Infrastructure</div>
+        <h1>Structured pharma exclusivity data and local-first tools.</h1>
+        <p class="hero-lead">Hosted Model Context Protocol (MCP) endpoints uniting official US FDA, CMS Medicare IRA, Health Canada, and EU EMA databases—alongside zero-telemetry browser extensions for developers.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pharma-mcp">Explore MCP Endpoints</a>
+          <a class="btn" href="#browser-tools">Browser Extensions</a>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="MCP Client Configuration">
+        <div class="term-head">
+          <div class="term-tabs" role="tablist">
+            <button class="term-tab active" data-cfg="g3" type="button">Global G3</button>
+            <button class="term-tab" data-cfg="fda" type="button">US FDA</button>
+            <button class="term-tab" data-cfg="suite" type="button">All 5 Suite</button>
+          </div>
+          <button class="term-copy" id="btn-copy-cfg" type="button">Copy JSON</button>
+        </div>
+        <pre class="term-body" id="cfg-code"></pre>
+        <div class="term-foot">
+          <span>Streamable HTTP · OAuth 2.0 or Bearer</span>
+          <span>Apify MCP Gateway</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs" aria-label="Platform Specifications">
+      <div class="spec">
+        <div class="spec-val">13</div>
+        <div class="spec-lbl">Official US, CA &amp; EU regulatory databases joined</div>
+      </div>
+      <div class="spec">
+        <div class="spec-val">5</div>
+        <div class="spec-lbl">Live Streamable HTTP MCP endpoints on Apify</div>
+      </div>
+      <div class="spec">
+        <div class="spec-val">3</div>
+        <div class="spec-lbl">Zero-network Manifest V3 browser extensions</div>
+      </div>
+      <div class="spec">
+        <div class="spec-val">0</div>
+        <div class="spec-lbl">Third-party analytics or tracking SDKs</div>
+      </div>
+    </section>
+
+    <section class="section" id="pharma-mcp">
+      <div class="sec-head">
+        <div>
+          <h2>Pharmaceutical Exclusivity &amp; IRA MCP Suite</h2>
+          <p class="sec-sub">Direct Streamable HTTP endpoints compatible with Claude Desktop, Cursor, Windsurf, and ChatGPT. Metered pay-per-record pricing with $0 start fee and OAuth 2.0 authentication.</p>
+        </div>
+        <a class="btn btn-xs" href="https://apify.com/nsfclabs" target="_blank" rel="noopener">View all on Apify &nearr;</a>
+      </div>
+
+      <div class="mcp-list">
+        <article class="mcp-row">
+          <img class="mcp-icon" src="/assets/glama-global-g3-matrix.png" alt="Global G3 Matrix icon" width="56" height="56" />
+          <div>
+            <div class="mcp-top">
+              <h3 class="mcp-title">Global Pharma Patent Cliff &amp; IRA Matrix (US, EU, Canada)</h3>
+              <span class="mcp-slug">nsfclabs/global-g3-matrix</span>
+            </div>
+            <p class="mcp-desc">Unites 13 official federal databases across US FDA, Health Canada, EU EMA, and CMS Medicare Part D &amp; B into one trilateral loss-of-exclusivity dossier per drug.</p>
+            <div class="mcp-meta">US FDA (4 DBs) · Health Canada (4 DBs) · EU EMA (3 DBs) · CMS Medicare &amp; IRA (2 DBs)</div>
+          </div>
+          <div class="mcp-actions">
+            <button class="btn btn-xs copy-url" data-url="https://mcp.apify.com/?actors=nsfclabs/global-g3-matrix" type="button">Copy MCP URL</button>
+            <a class="btn btn-xs" href="https://apify.com/nsfclabs/global-g3-matrix" target="_blank" rel="noopener">Apify &nearr;</a>
+          </div>
+        </article>
+
+        <article class="mcp-row">
+          <img class="mcp-icon" src="/assets/glama-us-fda-intel.png" alt="US FDA Patent Cliff icon" width="56" height="56" />
+          <div>
+            <div class="mcp-top">
+              <h3 class="mcp-title">US FDA Patent Cliff &amp; Medicare IRA Intelligence</h3>
+              <span class="mcp-slug">nsfclabs/us-fda-patent-cliff</span>
+            </div>
+            <p class="mcp-desc">Fuses Orange Book, Purple Book (12-year BPCIA statutory floors), Paragraph IV challenges, dosage-form shortages, and CMS Medicare/IRA negotiation cycles.</p>
+            <div class="mcp-meta">6 US Federal Databases · Small Molecules &amp; Biologics · IPAY 2026–2029 Screening</div>
+          </div>
+          <div class="mcp-actions">
+            <button class="btn btn-xs copy-url" data-url="https://mcp.apify.com/?actors=nsfclabs/us-fda-patent-cliff" type="button">Copy MCP URL</button>
+            <a class="btn btn-xs" href="https://apify.com/nsfclabs/us-fda-patent-cliff" target="_blank" rel="noopener">Apify &nearr;</a>
+          </div>
+        </article>
+
+        <article class="mcp-row">
+          <img class="mcp-icon" src="/assets/glama-health-canada.png" alt="Health Canada Patent Cliff icon" width="56" height="56" />
+          <div>
+            <div class="mcp-top">
+              <h3 class="mcp-title">Health Canada Patent Cliff &amp; CSP Intelligence</h3>
+              <span class="mcp-slug">nsfclabs/health-canada-patent-cliff</span>
+            </div>
+            <p class="mcp-desc">Joins the nightly Health Canada Patent Register, Certificates of Supplementary Protection (+2yr with s.116(4) guard), 8-year Data Protection, and live DPD generics.</p>
+            <div class="mcp-meta">4 Health Canada Databases · CSP Extensions · Active Marketed Competitors</div>
+          </div>
+          <div class="mcp-actions">
+            <button class="btn btn-xs copy-url" data-url="https://mcp.apify.com/?actors=nsfclabs/health-canada-patent-cliff" type="button">Copy MCP URL</button>
+            <a class="btn btn-xs" href="https://apify.com/nsfclabs/health-canada-patent-cliff" target="_blank" rel="noopener">Apify &nearr;</a>
+          </div>
+        </article>
+
+        <article class="mcp-row">
+          <img class="mcp-icon" src="/assets/glama-na-arbitrage.png" alt="US-Canada Exclusivity Arbitrage icon" width="56" height="56" />
+          <div>
+            <div class="mcp-top">
+              <h3 class="mcp-title">US–Canada Pharma Exclusivity Arbitrage</h3>
+              <span class="mcp-slug">nsfclabs/us-canada-loe-arbitrage</span>
+            </div>
+            <p class="mcp-desc">Quantifies cross-border US vs. Canada loss-of-exclusivity spreads, live Canadian generics ahead of US monopolies, and Medicare IRA dual-cliff exposure.</p>
+            <div class="mcp-meta">10 US &amp; Canadian Databases · Early Generic Entry &amp; Shortage Supply Triage</div>
+          </div>
+          <div class="mcp-actions">
+            <button class="btn btn-xs copy-url" data-url="https://mcp.apify.com/?actors=nsfclabs/us-canada-loe-arbitrage" type="button">Copy MCP URL</button>
+            <a class="btn btn-xs" href="https://apify.com/nsfclabs/us-canada-loe-arbitrage" target="_blank" rel="noopener">Apify &nearr;</a>
+          </div>
+        </article>
+
+        <article class="mcp-row">
+          <img class="mcp-icon" src="/assets/glama-us-eu-arbitrage.png" alt="US-EU Exclusivity Arbitrage icon" width="56" height="56" />
+          <div>
+            <div class="mcp-top">
+              <h3 class="mcp-title">US–EU Pharma &amp; Biosimilar Exclusivity Arbitrage</h3>
+              <span class="mcp-slug">nsfclabs/us-eu-loe-arbitrage</span>
+            </div>
+            <p class="mcp-desc">Pairs US FDA exclusivities and Medicare spend against twice-daily EU EMA EPAR feeds, ATC-verified EU biosimilars, 10-year Orphan exclusivity, and EU shortages.</p>
+            <div class="mcp-meta">9 Transatlantic Databases · Cross-Continent Brand Variant Resolution</div>
+          </div>
+          <div class="mcp-actions">
+            <button class="btn btn-xs copy-url" data-url="https://mcp.apify.com/?actors=nsfclabs/us-eu-loe-arbitrage" type="button">Copy MCP URL</button>
+            <a class="btn btn-xs" href="https://apify.com/nsfclabs/us-eu-loe-arbitrage" target="_blank" rel="noopener">Apify &nearr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="browser-tools">
+      <div class="sec-head">
+        <div>
+          <h2>Local-First Browser Extensions (Edge &amp; Firefox MV3)</h2>
+          <p class="sec-sub">Free v1.0 releases engineered to execute 100% locally inside your browser—zero external network calls, zero ads, and auditable unminified source.</p>
+        </div>
+      </div>
+
+      <div class="ext-grid">
+        <article class="ext-card">
+          <div>
+            <div class="ext-head">
+              <img class="ext-icon" src="/assets/icon-headervault.png" alt="HeaderVault icon" width="44" height="44" />
+              <div>
+                <div class="ext-name">HeaderVault</div>
+                <div class="ext-id">headervault@nsfc.app</div>
+              </div>
+            </div>
+            <p class="ext-desc">Private Manifest V3 HTTP header, CORS, redirect, and query-stripper studio with scoped per-domain host permissions, ModHeader JSON import, and AES-256-GCM backups.</p>
+          </div>
+          <div class="ext-foot">
+            <span>Scoped host access · 0 network</span>
+            <a href="/privacy/headervault">Privacy Policy &rarr;</a>
+          </div>
+        </article>
+
+        <article class="ext-card">
+          <div>
+            <div class="ext-head">
+              <img class="ext-icon" src="/assets/icon-tabvault.png" alt="TabVault icon" width="44" height="44" />
+              <div>
+                <div class="ext-name">TabVault</div>
+                <div class="ext-id">tabvault@nsfc.app</div>
+              </div>
+            </div>
+            <p class="ext-desc">Crash-proof tab and native Tab Group session manager for Edge and Firefox 140+ with Empty-Window Wipe Guard, OneTab/Session Buddy import, diff view, and encrypted exports.</p>
+          </div>
+          <div class="ext-foot">
+            <span>Native Tab Groups · Local only</span>
+            <a href="/privacy/tabvault">Privacy Policy &rarr;</a>
+          </div>
+        </article>
+
+        <article class="ext-card">
+          <div>
+            <div class="ext-head">
+              <img class="ext-icon" src="/assets/icon-mcpguard.png" alt="MCPGuard icon" width="44" height="44" />
+              <div>
+                <div class="ext-name">MCPGuard</div>
+                <div class="ext-id">mcpguard@nsfc.app</div>
+              </div>
+            </div>
+            <p class="ext-desc">Storage-only offline MCP security auditor detecting prompt poisoning, invisible Unicode steganography, secret leaks, and canonical SHA-256 rug-pull mutations.</p>
+          </div>
+          <div class="ext-foot">
+            <span>Storage only · 0 host permissions</span>
+            <a href="/privacy/mcpguard">Privacy Policy &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="provenance" aria-label="Security and Privacy Governance">
+      <div>
+        <h3>Public regulatory data &amp; zero-telemetry architecture</h3>
+        <p>All pharmaceutical MCP servers operate exclusively on public government regulatory and federal spending datasets with zero personal health information (PHI). All browser extensions execute offline with zero outbound network requests.</p>
+      </div>
+      <div class="prov-right">
+        <div><strong>Operator:</strong> NSFC Labs</div>
+        <div><strong>Support &amp; security:</strong> <a href="mailto:support@nsfc.app">support@nsfc.app</a></div>
+        <div><strong>Privacy policies:</strong> <a href="/privacy">Pharma MCP</a> · <a href="/privacy/headervault">HeaderVault</a> · <a href="/privacy/tabvault">TabVault</a> · <a href="/privacy/mcpguard">MCPGuard</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 NSFC Labs. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="https://apify.com/nsfclabs" target="_blank" rel="noopener">Apify Store</a>
+        <a href="mailto:support@nsfc.app">support@nsfc.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIGS = {
+      g3: JSON.stringify({
+        mcpServers: {
+          "nsfclabs-global-g3": {
+            url: "https://mcp.apify.com/?actors=nsfclabs/global-g3-matrix",
+            headers: { Authorization: "Bearer YOUR_APIFY_TOKEN" }
+          }
+        }
+      }, null, 2),
+      fda: JSON.stringify({
+        mcpServers: {
+          "nsfclabs-us-fda": {
+            url: "https://mcp.apify.com/?actors=nsfclabs/us-fda-patent-cliff",
+            headers: { Authorization: "Bearer YOUR_APIFY_TOKEN" }
+          }
+        }
+      }, null, 2),
+      suite: JSON.stringify({
+        mcpServers: {
+          "nsfclabs-pharma-suite": {
+            url: "https://mcp.apify.com/?actors=nsfclabs/global-g3-matrix,nsfclabs/us-fda-patent-cliff,nsfclabs/health-canada-patent-cliff,nsfclabs/us-canada-loe-arbitrage,nsfclabs/us-eu-loe-arbitrage",
+            headers: { Authorization: "Bearer YOUR_APIFY_TOKEN" }
+          }
+        }
+      }, null, 2)
+    };
+
+    const codeEl = document.getElementById('cfg-code');
+    const copyBtn = document.getElementById('btn-copy-cfg');
+    let currentKey = 'g3';
+
+    function setTab(key) {
+      currentKey = key;
+      codeEl.textContent = CONFIGS[key];
+      document.querySelectorAll('.term-tab').forEach((b) => {
+        b.classList.toggle('active', b.dataset.cfg === key);
+      });
+    }
+
+    document.querySelectorAll('.term-tab').forEach((btn) => {
+      btn.addEventListener('click', () => setTab(btn.dataset.cfg));
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(CONFIGS[currentKey]);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy JSON'; }, 1400);
+      } catch {}
+    });
+
+    document.querySelectorAll('.copy-url').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.url);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied URL';
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        } catch {}
+      });
+    });
+
+    setTab('g3');
+  </script>
+</body>
+</html>
