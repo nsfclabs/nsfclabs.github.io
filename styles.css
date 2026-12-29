@@ -264,6 +264,12 @@ dd a, .policy a, .policy code { color: var(--accent); }
   align-items: center;
   gap: 21px;
 }
+.sec-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
 .jira-mark {
   width: 54px; height: 54px; border-radius: 12px;
   display: grid; place-items: center;
