@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Privacy Policy — Sprint Debrief for Jira | NSFC Labs</title>
+  <meta name="description" content="Privacy Policy for Sprint Debrief for Jira (Atlassian Forge app for Jira Cloud), published by Shuo Zheng under nsfclabs." />
+  <link rel="icon" href="/assets/mark.svg" />
+  <link rel="stylesheet" href="/assets/font.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner wrap">
+      <a class="brand" href="/"><img src="/assets/mark.svg" width="34" height="34" alt="" />NSFC Labs</a>
+      <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Navigation menu"><svg aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+      <nav class="nav-links" id="links" aria-label="Primary">
+        <a href="/#pharma-mcp">Pharma MCP</a>
+        <a href="/sprint-debrief">Sprint Debrief</a>
+        <a href="/privacy" aria-current="page">Privacy</a>
+        <a href="mailto:support@nsfc.app">Support</a>
+      </nav>
+      <a class="nav-cta" href="/sprint-debrief">Support &amp; Guide</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="night policy-hero">
+      <canvas class="helix" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <a href="/sprint-debrief"><svg aria-hidden="true"><use href="/assets/icons.svg#back"/></svg>Sprint Debrief support &amp; guide</a>
+        <h1>Privacy <span>policy</span></h1>
+        <p>Sprint Debrief for Jira (Atlassian Forge · Jira Cloud)</p>
+      </div>
+    </div>
+
+    <div class="reading wrap">
+      <aside>
+        <nav class="contents" aria-label="Policy sections">
+          <h2>On this page</h2>
+          <a href="#jira-data">1. Jira Cloud data</a>
+          <a href="#exports">2. Exports &amp; Rovo MCP</a>
+          <a href="#support-site">3. Website &amp; support email</a>
+          <a href="#residency">4. Residency &amp; retention</a>
+          <a href="#rights">5. Your rights &amp; contact</a>
+          <a href="#zh-privacy">6. 中文隐私摘要</a>
+        </nav>
+        <dl>
+          <dt>Effective date</dt><dd><time datetime="2026-12-28">December 28, 2026</time></dd>
+          <dt>Publisher</dt><dd>Shuo Zheng (nsfclabs)</dd>
+          <dt>App key</dt><dd><code>app.nsfc.sprintdebrief</code></dd>
+          <dt>Contact</dt><dd><a href="mailto:support@nsfc.app">support@nsfc.app</a></dd>
+        </dl>
+      </aside>
+
+      <article class="policy">
+        <p>Shuo Zheng, an independent developer based in the United States, publishes <strong>Sprint Debrief for Jira</strong> (the App) under the name <strong>nsfclabs</strong>. The developer is responsible for the data processing described here. This policy explains what is processed when you use the App, visit this support site, or email <a href="mailto:support@nsfc.app">support@nsfc.app</a>.</p>
+
+        <div class="sd-callout">
+          <strong>Summary</strong>
+          <p>Sprint Debrief runs on Atlassian Forge. Its manifest declares no external fetch destinations and grants no Jira write permissions. Only three numeric project threshold settings are stored in Atlassian Forge hosted storage.</p>
+        </div>
+
+        <h2 id="jira-data">1. Information Processed Inside Jira Cloud (Atlassian Forge)</h2>
+        <p>When an authenticated user opens the project page, opens the issue flow health panel, or invokes a Rovo tool, the App reads Jira Cloud data strictly under the invoking user's permissions using the read-only scopes <code>read:jira-work</code>, <code>read:project:jira</code>, <code>read:sprint:jira-software</code>, and <code>read:board-scope:jira-software</code>:</p>
+        <ul>
+          <li><strong>Data used to calculate reports</strong><span>Scrum and sprint-enabled boards, sprint metadata, project status categories, custom field definitions, issue keys, summaries, issue types, priorities, story points, labels, status transitions, changelogs, and assignee, creator, and change author display names. Some Jira requests may return full issue histories, including changes outside the reporting period. The App checks license status and project administration rights to control access. Assignee account IDs are used transiently in memory solely to separate users with identical display names when computing WIP load and are stripped before responses are returned.</span></li>
+          <li><strong>Not requested or modified</strong><span>The App does not request the Jira reporter field and holds zero Jira write or delete permissions. It never creates, edits, or deletes Jira issues.</span></li>
+          <li><strong>Persisted data (<code>storage:app</code>)</strong><span>When a Jira project administrator saves settings, the App writes only three numeric thresholds per project key (<code>stallBusinessDays</code>, <code>maxWipPerAssignee</code>, <code>kickoffGraceHours</code>) to Atlassian Forge Key-Value Storage (KVS). The App does not save issue text, changelogs, personal names, account IDs, or generated reports in KVS.</span></li>
+        </ul>
+
+        <h2 id="exports">2. Exports, Rovo Studio &amp; External MCP Clients</h2>
+        <p>Generated dashboards, Markdown briefs, and CSV exports are rendered directly to the requesting user. Exported copies may include issue keys, summaries, and display names; check recipient permissions before sharing. If an organization administrator connects Sprint Debrief's read-only Rovo tools to a custom Rovo agent or authorizes an external MCP client, tool output is returned to that authorized caller under the invoking user's Jira permissions. Review any third-party client's privacy policy before enabling external MCP access.</p>
+
+        <h2 id="support-site">3. Support Website &amp; Direct Support Emails</h2>
+        <ul>
+          <li><strong>Static support site</strong><span>This static site (<code>labs.nsfc.app</code>) is hosted on Vercel with Cloudflare DNS (and mirrored documentation on Cloudflare Pages). Our HTML contains no analytics scripts or upload forms and sets no cookies. Standard network metadata (such as IP address and request headers) is processed by our hosting infrastructure to deliver static files and protect against abuse.</span></li>
+          <li><strong>Support emails</strong><span>We provide email support in English. When you email <a href="mailto:support@nsfc.app">support@nsfc.app</a>, we receive your sender address, message body, and attachments strictly to investigate and answer your support request. Do not include passwords, API tokens, or confidential issue payloads in emails.</span></li>
+        </ul>
+
+        <h2 id="residency">4. Data Residency, Subprocessors &amp; Retention</h2>
+        <ul>
+          <li><strong>Forge data residency</strong><span>For supported pinned locations, Forge KVS stores project thresholds in the region selected for your Jira site. Under the Global setting, Atlassian may move data among regions (including Australia, Canada, Germany, India, Ireland, Japan, Singapore, South Korea, Switzerland, the United Kingdom, and the United States, depending on configuration and availability). These locations apply to Forge storage independently of support email and website traffic. See <a href="https://developer.atlassian.com/platform/forge/data-residency/" target="_blank" rel="noopener">Atlassian Forge Data Residency</a> and <a href="https://support.atlassian.com/security-and-access-policies/docs/understand-data-residency/" target="_blank" rel="noopener">Atlassian Supported Regions</a>.</span></li>
+          <li><strong>Uninstall retention</strong><span>Per <a href="https://developer.atlassian.com/platform/forge/storage-reference/" target="_blank" rel="noopener">Atlassian Forge Hosted Storage documentation</a>, Atlassian retains an app installation's Forge storage data for 28 days after the original installation is uninstalled. This window applies only to Forge hosted storage; Jira issues, exported files, support messages, and copies held by authorized clients follow separate retention rules.</span></li>
+          <li><strong>Support email retention</strong><span>Support emails and attachments are kept only as long as needed and deleted within 12 months after a request is closed, unless longer retention is required by law. Earlier deletion can be requested by email.</span></li>
+          <li><strong>Service providers</strong><span>Atlassian provides the Forge runtime and storage. Vercel and Cloudflare deliver the static support documentation. Tencent Exmail stores our support correspondence, including messages and attachments, in the United States without forwarding to other mailboxes. We do not sell personal data or share it with data brokers or advertisers.</span></li>
+        </ul>
+
+        <h2 id="rights">5. Your Rights &amp; Contact</h2>
+        <p>Because Jira source records remain solely in your Jira Cloud instance, access, correction, or deletion of Jira issues is managed by your Jira site administrator. To request access, correction, or deletion of support emails or to ask privacy questions under GDPR, UK GDPR, or CCPA/CPRA, email <a href="mailto:support@nsfc.app">support@nsfc.app</a>. We verify request authority and respond within the timeframe required by applicable law. Material changes will be reflected by updating the effective date on this page and notifying users and Atlassian where required.</p>
+
+        <h2 id="zh-privacy" lang="zh-CN">6. 中文隐私摘要</h2>
+        <p lang="zh-CN"><strong>Sprint Debrief for Jira</strong> 完全运行于 Atlassian Forge 托管环境，未声明任何外部 API 外发地址，也没有 Jira 写入权限。应用仅按调用者的 Jira 权限在内存中实时只读分析看板、冲刺、状态分类、工单与变更历史。唯一持久化保存的数据是项目管理员设置的 3 个阈值数字（存于 Forge KVS，随站点数据驻留策略保存，卸载后由 Atlassian 按现行规则保留 28 天，该期限仅适用于 Forge 托管存储）。本静态支持站由 Vercel（配 Cloudflare DNS）托管，不使用统计脚本，也不主动设置 Cookie。用户导出报表或授权外部 MCP 客户端后，接收方可能保存独立副本。本应用由美国独立开发者 Shuo Zheng 以 nsfclabs 名义发布，开发者对本文所述的个人信息处理负责。我们通过腾讯企业邮箱提供英文邮件支持，支持邮件及附件存储在美国，不转发至其他邮箱，仅在必要期间保留并在工单结案后最迟 12 个月内删除（法律要求延长的情形除外）。如需查询、提前删除邮件或咨询数据保护事宜，请联系 <a href="mailto:support@nsfc.app">support@nsfc.app</a>。</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 NSFC Labs &middot; Sprint Debrief for Jira</span>
+      <div class="footer-links">
+        <a href="/sprint-debrief">Support &amp; Guide</a>
+        <a href="/privacy">Pharma MCP Privacy</a>
+        <a href="mailto:support@nsfc.app">support@nsfc.app</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

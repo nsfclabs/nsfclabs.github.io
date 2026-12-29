@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Sprint Debrief for Jira — Support &amp; Documentation | NSFC Labs</title>
+  <meta name="description" content="Sprint Debrief for Jira Cloud by NSFC Labs — English email support, user guide, FAQ, data handling, and security documentation." />
+  <link rel="icon" href="/assets/mark.svg" />
+  <link rel="stylesheet" href="/assets/font.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-inner wrap">
+      <a class="brand" href="/"><img src="/assets/mark.svg" width="34" height="34" alt="" />NSFC Labs</a>
+      <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Navigation menu"><svg aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
+      <nav class="nav-links" id="links" aria-label="Primary">
+        <a href="/#pharma-mcp">Pharma MCP</a>
+        <a href="/#jira-apps" aria-current="page">Jira Cloud</a>
+        <a href="/#browser-tools">Browser tools</a>
+        <a href="/privacy/sprint-debrief">Privacy</a>
+      </nav>
+      <a class="nav-cta" href="mailto:support@nsfc.app">Email support</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="night policy-hero">
+      <canvas class="helix" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <a href="/"><svg aria-hidden="true"><use href="/assets/icons.svg#back"/></svg>Developer portal</a>
+        <h1>Sprint Debrief <span>for Jira</span></h1>
+        <p>Support, user guide, data handling, and security policy for Jira Cloud (Atlassian Forge).</p>
+      </div>
+    </div>
+
+    <div class="reading wrap">
+      <aside>
+        <nav class="contents" aria-label="Documentation sections">
+          <h2>On this page</h2>
+          <a href="#support">Support</a>
+          <a href="#faq">FAQ</a>
+          <a href="#guide">User guide</a>
+          <a href="#data">Data handling</a>
+          <a href="#security">Security policy</a>
+        </nav>
+        <dl>
+          <dt>Platform</dt><dd>Jira Cloud (Forge)</dd>
+          <dt>Publisher</dt><dd>nsfclabs</dd>
+          <dt>App key</dt><dd><code>app.nsfc.sprintdebrief</code></dd>
+          <dt>Support</dt><dd><a href="mailto:support@nsfc.app">support@nsfc.app</a></dd>
+          <dt>Privacy</dt><dd><a href="/privacy/sprint-debrief">Privacy policy</a></dd>
+        </dl>
+      </aside>
+
+      <article class="policy">
+        <h2 id="support">Support</h2>
+        <p>Need help locating a sprint, checking mid-sprint scope changes, or resolving a license notice? Check the answers below or email the developer in English at <a href="mailto:support@nsfc.app">support@nsfc.app</a>.</p>
+
+        <div class="sd-callout">
+          <strong>How to report an issue</strong>
+          <p>Include which view or Rovo tool you used, what you expected, what happened, steps to reproduce, and the time with your time zone. Do not send passwords, API tokens, or raw issue text; redact names, site URLs, and project details from screenshots.</p>
+        </div>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <div class="sd-faq">
+          <details>
+            <summary>Does Sprint Debrief work with both Company-managed and Team-managed Scrum boards?</summary>
+            <p>Yes. Sprint Debrief supports Company-managed Scrum boards and Team-managed boards that have the Sprints feature enabled. Kanban-only boards without sprints are outside the scope of sprint reports.</p>
+          </details>
+          <details>
+            <summary>Why can I not find a specific sprint?</summary>
+            <p>Confirm that you selected the right project and board and have Jira permission to browse both the board and its issues. Sprint Debrief lists up to six recent active or closed sprints. On shared boards, it shows only issues from the current project.</p>
+          </details>
+          <details>
+            <summary>Why do teammates see different numbers on the same sprint?</summary>
+            <p>Sprint Debrief always reads Jira under each signed-in user's own permissions. Check that both users selected the same board and sprint and have equal browse permissions for all issues in the sprint.</p>
+          </details>
+          <details>
+            <summary>How are custom or non-English workflow statuses classified?</summary>
+            <p>Sprint Debrief uses Jira status IDs and categories when available. For example, Accepted counts as done when Jira maps it to Done. If a status is missing or the workflow changed, check historical results against Jira; the app may estimate a stage from its name.</p>
+          </details>
+          <details>
+            <summary>Why do completed points show zero when some issues are Done?</summary>
+            <p>Issue counts and story points are tracked separately. If completed issues had no story point estimate, the completed issue count increases while completed points stay zero. If your team does not estimate in points, the report counts issues. Subtasks are excluded from scope growth when their parent is in the same sprint.</p>
+          </details>
+          <details>
+            <summary>Why is the Save thresholds button disabled?</summary>
+            <p>Only users with the Jira Administer Projects permission for the current project can edit thresholds. Other project members can view the dashboard and current thresholds read-only.</p>
+          </details>
+          <details>
+            <summary>What should I do if I see License Required?</summary>
+            <p>Ask your Jira site administrator to verify that the Sprint Debrief trial or paid subscription is active under Manage Apps. If billing is active and the notice persists, email <a href="mailto:support@nsfc.app">support@nsfc.app</a> with the error message and timestamp.</p>
+          </details>
+        </div>
+
+        <h2 id="guide">User guide</h2>
+        <p>Prepare a fact-based sprint retrospective directly inside Jira Cloud:</p>
+        <ol class="sd-steps">
+          <li><strong>Open Sprint Debrief.</strong> Confirm the app is installed with an active trial or subscription. Open <strong>Sprint Debrief</strong> from your Jira Cloud project sidebar (check <strong>More</strong> if hidden), pick a Scrum or sprint-enabled board, and select an active or closed sprint. Select the sprint health score to see what lowered it.</li>
+          <li><strong>Triage issues in Risk Radar.</strong> Filter by <strong>At risk</strong>, <strong>High risk (40+)</strong>, <strong>Blocked</strong>, <strong>Stalled</strong>, <strong>Added mid-sprint</strong>, <strong>Ping-pong rework</strong>, or <strong>Carryover</strong>. Search by issue key, summary, assignee, or status. Select a row to inspect details and open the issue in Jira. Inside an issue, choose <strong>View app actions &rarr; Sprint Debrief Flow Health</strong> to see its embedded flow card.</li>
+          <li><strong>Audit mid-sprint scope changes.</strong> Open <strong>Scope Creep Log</strong> to review additions, removals, and estimate increases after the kickoff grace window (default: 4 hours). Scope growth compares points added after planning against the starting estimate, or falls back to issue counts when no points were estimated at start.</li>
+          <li><strong>Spot queues, team WIP, and multi-sprint trends.</strong> Review <strong>Bottlenecks &amp; WIP</strong> to compare cumulative elapsed hours per non-done status and concurrent active WIP per engineer (stalled age counts UTC weekdays Mon&ndash;Fri). Open <strong>Trends</strong> to load up to six recent sprints on demand once at least two sprints have visible issues.</li>
+          <li><strong>Share the retrospective or query with Rovo.</strong> In <strong>Retro Brief &amp; CSV</strong>, choose <strong>Copy Markdown</strong> for the full sprint or <strong>Copy CSV</strong> for rows matching your current search and filter across all pages (select <strong>Include all issues</strong> to clear both). Optionally connect the read-only <strong>Analyze Jira Sprint Health</strong> and <strong>Get Jira Issue Flow Health</strong> tools to a custom Rovo Studio agent.</li>
+        </ol>
+
+        <h2 id="data">Data handling overview</h2>
+        <p>Sprint Debrief runs on <strong>Atlassian Forge</strong>. Its manifest declares no external fetch destinations and grants no Jira write permissions. It reads boards, sprints, statuses, issues, display names, and changelogs strictly under the invoking user's Jira permissions.</p>
+        <p>Only three numeric thresholds per project key (stall business days, max WIP per assignee, and kickoff grace hours) are stored in Forge KVS (<code>storage:app</code>). Issues, changelogs, user profiles, and generated briefs are never written to KVS. See the full <a href="/privacy/sprint-debrief">Privacy Policy</a> for residency, retention, and deletion details.</p>
+
+        <h2 id="security">Security policy</h2>
+        <p><strong>Report a security issue privately:</strong> Email <a href="mailto:support@nsfc.app">support@nsfc.app</a> in English with &ldquo;Sprint Debrief security&rdquo; in the subject. Describe the affected view, what you expected, and what happened using sample data. Omit passwords, API tokens, site identifiers, and confidential Jira content.</p>
+        <p><strong>Access and permissions:</strong> The app runs on Forge under the requesting user's Jira permissions and checks Jira project administration rights before saving thresholds. It holds no Jira write permissions, exposes no separate remote REST API, and never asks for passwords or personal access tokens.</p>
+        <p><strong>Reports and integrations:</strong> Exported reports can contain issue details and display names; review recipients before sharing. If an administrator enables an external MCP client, check that client's data handling before routing tool output to it.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 NSFC Labs &middot; Sprint Debrief for Jira</span>
+      <div class="footer-links">
+        <a href="/">Developer Portal</a>
+        <a href="/privacy/sprint-debrief">Privacy Policy</a>
+        <a href="mailto:support@nsfc.app">support@nsfc.app</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
