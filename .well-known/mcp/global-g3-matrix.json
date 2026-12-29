@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "app.nsfc/global-g3-matrix",
+  "title": "Global Pharma Patent Cliff & IRA Matrix (US, EU, Canada)",
+  "description": "Joins 13 public US FDA, CMS Medicare Part D & B, Health Canada, and EU EMA databases into a single trilateral loss-of-exclusivity dossier per drug.",
+  "version": "1.0.0",
+  "websiteUrl": "https://labs.nsfc.app",
+  "repository": {
+    "url": "https://github.com/nsfclabs/pharma-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=nsfclabs/global-g3-matrix",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ]
+    }
+  ]
+}

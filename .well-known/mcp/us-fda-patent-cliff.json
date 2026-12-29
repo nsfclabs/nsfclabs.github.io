@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "app.nsfc/us-fda-patent-cliff",
+  "title": "US FDA Patent Cliff & Medicare IRA Intelligence",
+  "description": "Fuses FDA Orange Book, Purple Book, Paragraph IV challenges, openFDA drug shortages, and CMS Medicare Part D & B IRA negotiation risk.",
+  "version": "1.0.0",
+  "websiteUrl": "https://labs.nsfc.app",
+  "repository": {
+    "url": "https://github.com/nsfclabs/pharma-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=nsfclabs/us-fda-patent-cliff",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ]
+    }
+  ]
+}

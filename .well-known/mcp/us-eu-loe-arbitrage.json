@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "app.nsfc/us-eu-loe-arbitrage",
+  "title": "US-EU Pharma & Biosimilar Exclusivity Arbitrage",
+  "description": "Pairs US FDA exclusivities and Medicare spend against EU EMA EPAR feeds, ATC-verified EU biosimilars, 10-year Orphan exclusivity, and EU shortages.",
+  "version": "1.0.0",
+  "websiteUrl": "https://labs.nsfc.app",
+  "repository": {
+    "url": "https://github.com/nsfclabs/pharma-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=nsfclabs/us-eu-loe-arbitrage",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "app.nsfc/us-canada-loe-arbitrage",
+  "title": "US-Canada Pharma Exclusivity Arbitrage",
+  "description": "Quantifies cross-border US vs. Canada loss-of-exclusivity spreads, early Canadian generic entry, and Medicare IRA dual-cliff exposure.",
+  "version": "1.0.0",
+  "websiteUrl": "https://labs.nsfc.app",
+  "repository": {
+    "url": "https://github.com/nsfclabs/pharma-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=nsfclabs/us-canada-loe-arbitrage",
+      "supportedProtocolVersions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ]
+    }
+  ]
+}
