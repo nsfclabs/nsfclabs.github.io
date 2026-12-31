@@ -846,3 +846,178 @@ body.drawer-open { overflow: hidden; }
 @media (forced-colors: active) {
   .night h1 span { color: CanvasText; }
 }
+
+/* First-party privacy summary grid & ?debug_analytics=1 editorial HUD */
+.privacy-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 22px;
+}
+.privacy-fact {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.privacy-fact strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.privacy-fact p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+@media (max-width: 620px) {
+  .privacy-facts { grid-template-columns: 1fr; }
+}
+
+.analytics-hud {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 95;
+  width: auto;
+  max-width: calc(100vw - 24px);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(26, 25, 23, 0.14);
+  font-size: 13px;
+  color: var(--ink);
+  overflow: hidden;
+}
+.analytics-hud.is-open {
+  width: min(352px, calc(100vw - 24px));
+}
+.ahud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #fbfaf8;
+}
+.analytics-hud.is-open .ahud-head {
+  border-bottom: 1px solid var(--line);
+}
+.ahud-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ahud-title strong { font-size: 12.5px; font-weight: 620; white-space: nowrap; }
+.ahud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #17794f;
+  flex: none;
+}
+.ahud-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #26338f;
+  background: var(--soft);
+  border: 1px solid #d5daf7;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ahud-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ahud-btn {
+  font-size: 12px;
+  color: var(--secondary);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 3px 8px;
+  min-height: 28px;
+}
+.ahud-btn:hover { border-color: #c8c4bc; color: var(--ink); }
+.ahud-body { padding: 12px; }
+.ahud-body[hidden] { display: none; }
+.ahud-meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 10px;
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.ahud-meta dt { color: var(--muted); font-size: 12px; }
+.ahud-meta dd { margin: 0; font-size: 12px; color: var(--ink); overflow-wrap: anywhere; }
+.ahud-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--secondary);
+  margin-bottom: 6px;
+}
+.ahud-count {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: 11px;
+}
+.ahud-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 168px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ahud-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  padding: 6px 8px;
+  background: #fbfaf8;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.ahud-ev { font-weight: 600; font-size: 12px; color: var(--ink); }
+.ahud-st {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  align-self: center;
+}
+.ahud-st-ok { background: #eaf5ef; color: #17794f; }
+.ahud-st-dup { background: #f4f2ee; color: var(--muted); }
+.ahud-st-off { background: #fcf4e4; color: #8c5308; }
+.ahud-wire {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.ahud-note {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+@media (max-width: 370px) {
+  .ahud-badge { display: none; }
+  .ahud-head { padding: 7px 8px; gap: 6px; }
+}

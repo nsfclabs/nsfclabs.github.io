@@ -435,6 +435,9 @@
       });
       document.body.classList.add('drawer-open');
       syncUrl();
+      if (typeof window !== 'undefined' && window.NSFC_ANALYTICS) {
+        window.NSFC_ANALYTICS.track('drug_preview', drug.brand);
+      }
 
       const closeBtn = document.getElementById('drawer-close-btn');
       if (closeBtn) {
@@ -448,6 +451,10 @@
       if (copyBtn) {
         copyBtn.addEventListener('click', async () => {
           const prompt = buildDrugPrompt(drug);
+          if (typeof window !== 'undefined' && window.NSFC_ANALYTICS) {
+            window.NSFC_ANALYTICS.track('copy_prompt', 'fallback');
+            window.NSFC_ANALYTICS.track('locked_cta', 'copy_prompt');
+          }
           try {
             await navigator.clipboard.writeText(prompt);
             copyBtn.textContent = 'Copied prompt';
@@ -613,6 +620,9 @@
         filterBtns.forEach((x) => x.classList.toggle('active', x === b));
         syncUrl();
         render();
+        if (state.filter !== 'all' && typeof window !== 'undefined' && window.NSFC_ANALYTICS) {
+          window.NSFC_ANALYTICS.track('drug_search', `filter:${state.filter}`);
+        }
       });
     });
 
@@ -626,6 +636,9 @@
         filterBtns.forEach((x) => x.classList.toggle('active', x.dataset.filter === 'all'));
         syncUrl();
         render();
+        if (typeof window !== 'undefined' && window.NSFC_ANALYTICS) {
+          window.NSFC_ANALYTICS.track('drug_search', 'quick_chip');
+        }
         // If there is a clear top match, open its preview right away when clicking a chip
         const matched = filterAndSort(state.drugs, { filter: 'all', query: val, sort: state.sort }, state.haystackMap);
         if (matched.length === 1) {
@@ -634,11 +647,18 @@
       });
     });
 
+    let searchTrackTimer = null;
     searchInput.addEventListener('input', () => {
       state.query = searchInput.value.trim();
       state.page = 1;
       syncUrl();
       render();
+      clearTimeout(searchTrackTimer);
+      if (state.query.length >= 2 && typeof window !== 'undefined' && window.NSFC_ANALYTICS) {
+        searchTrackTimer = setTimeout(() => {
+          window.NSFC_ANALYTICS.track('drug_search', 'query_input');
+        }, 650);
+      }
     });
 
     if (clearBtn) {

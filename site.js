@@ -1,33 +1,36 @@
 const menu = document.querySelector('.menu-toggle');
 const links = document.getElementById('links');
-function closeMenu() {
-  menu.setAttribute('aria-expanded', 'false');
-}
-menu.addEventListener('click', () => {
-  menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
-});
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) closeMenu();
-});
-document.addEventListener('focusin', event => {
-  if (!links.contains(event.target) && event.target !== menu) closeMenu();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    closeMenu();
-    menu.focus();
+if (menu && links) {
+  function closeMenu() {
+    menu.setAttribute('aria-expanded', 'false');
   }
-});
+  menu.addEventListener('click', () => {
+    menu.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') !== 'true');
+  });
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('focusin', event => {
+    if (!links.contains(event.target) && event.target !== menu) closeMenu();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      menu.focus();
+    }
+  });
+}
 
 const contents = [...document.querySelectorAll('.contents a')];
 if (contents.length) {
-  const sections = contents.map(link => document.querySelector(link.hash));
+  const sections = contents.map(link => document.querySelector(link.hash)).filter(Boolean);
   function markSection() {
+    if (!sections.length) return;
     const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     let active = sections.findLastIndex(heading => heading.getBoundingClientRect().top <= 130);
     if (atEnd) {
       const target = contents.findIndex(link => link.hash === location.hash);
-      active = target >= 0 && sections[target].getBoundingClientRect().top >= 75
+      active = target >= 0 && sections[target] && sections[target].getBoundingClientRect().top >= 75
         ? target : sections.length - 1;
     }
     contents.forEach((link, i) => {
@@ -43,9 +46,10 @@ if (contents.length) {
 
 // Project two ribbons of points onto a curved axis. Redraw only on resize.
 const canvas = document.querySelector('.helix');
-const ctx = canvas.getContext('2d');
+const ctx = canvas ? canvas.getContext('2d') : null;
 function drawHelix() {
-  const scale = Math.min(window.devicePixelRatio, 2);
+  if (!canvas || !ctx) return;
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = canvas.clientWidth * scale;
   canvas.height = canvas.clientHeight * scale;
   ctx.scale(canvas.width / 800, canvas.height / 260);
@@ -96,3 +100,4 @@ function drawHelix() {
   }
 }
 if (ctx) new ResizeObserver(drawHelix).observe(canvas);
+

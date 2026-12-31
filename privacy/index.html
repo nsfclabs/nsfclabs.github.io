@@ -4,9 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Privacy Policy — NSFC Labs Pharma Intelligence MCP Suite</title>
+  <meta name="description" content="NSFC Labs privacy policy covering hosted Pharma MCP endpoints, zero-cookie first-party aggregate site counters, GPC/DNT opt-out, and local browser extensions." />
+  <link rel="canonical" href="https://labs.nsfc.app/privacy" />
   <link rel="icon" href="/assets/mark.svg" />
   <link rel="stylesheet" href="/assets/font.css" />
   <link rel="stylesheet" href="/styles.css" />
+  <script defer src="/analytics.js"></script>
   <script defer src="/site.js"></script>
 </head>
 <body>
@@ -17,9 +20,10 @@
       <button class="menu-toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Navigation menu"><svg aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg></button>
       <nav class="nav-links" id="links" aria-label="Primary">
         <a href="/#pharma-mcp">Pharma MCP</a>
+        <a href="/drugs">Drug screener</a>
+        <a href="/#jira-apps">Jira Cloud</a>
         <a href="/#browser-tools">Browser tools</a>
         <a href="/privacy" aria-current="page">Privacy</a>
-        <a href="mailto:support@nsfc.app">Support</a>
       </nav>
       <a class="nav-cta" href="https://apify.com/nsfclabs" target="_blank" rel="noopener">Apify Store <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
     </div>
@@ -31,7 +35,7 @@
       <div class="wrap">
         <a href="/"><svg aria-hidden="true"><use href="/assets/icons.svg#back"/></svg>Developer portal</a>
         <h1>Privacy <span>policy</span></h1>
-        <p>Pharmaceutical Exclusivity &amp; IRA MCP Suite</p>
+        <p>Pharmaceutical Exclusivity &amp; IRA MCP Suite and labs.nsfc.app portal</p>
       </div>
     </div>
     <div class="reading wrap">
@@ -41,10 +45,11 @@
           <a href="#endpoints">Covered endpoints</a>
           <a href="#datasets">Public datasets</a>
           <a href="#requests">Requests and authentication</a>
+          <a href="#analytics">Website analytics</a>
           <a href="#contact">Support and contact</a>
         </nav>
         <dl>
-          <dt>Effective date</dt><dd><time datetime="2026-12-27">December 27, 2026</time></dd>
+          <dt>Effective date</dt><dd><time datetime="2026-12-31">December 31, 2026</time></dd>
           <dt>Operator</dt><dd>NSFC Labs</dd>
           <dt>Apify handle</dt><dd><code>nsfclabs</code></dd>
           <dt>Contact</dt><dd><a href="mailto:support@nsfc.app">support@nsfc.app</a></dd>
@@ -53,7 +58,7 @@
 
       <article class="policy">
         <h2 id="endpoints">1. Covered Endpoints</h2>
-        <p>This privacy policy applies to all five hosted Model Context Protocol (MCP) endpoints operated by <strong>NSFC Labs</strong> via the Apify MCP gateway (<code>https://mcp.apify.com</code>):</p>
+        <p>This privacy policy applies to all five hosted Model Context Protocol (MCP) endpoints operated by <strong>NSFC Labs</strong> via the Apify MCP gateway (<code>https://mcp.apify.com</code>) as well as the <code>labs.nsfc.app</code> documentation and drug screener website:</p>
         <ul>
           <li><code>nsfclabs/global-g3-matrix</code><span>Global Pharma Patent Cliff &amp; IRA Matrix (US, EU, Canada)</span></li>
           <li><code>nsfclabs/us-fda-patent-cliff</code><span>US FDA Patent Cliff &amp; Medicare IRA Intelligence</span></li>
@@ -62,13 +67,41 @@
           <li><code>nsfclabs/us-eu-loe-arbitrage</code><span>US–EU Pharma &amp; Biosimilar Exclusivity Arbitrage</span></li>
         </ul>
 
-        <h2 id="datasets">2. Public Government Datasets Only — Zero Personal Data or PHI</h2>
+        <h2 id="datasets">2. Public Datasets Only &mdash; Zero PHI</h2>
         <p>All NSFC Labs pharmaceutical MCP endpoints query and join <strong>publicly available government pharmaceutical regulatory and federal spending datasets</strong> (US FDA Orange Book &amp; Purple Book, CMS Medicare Part D &amp; Part B spending, CMS IRA negotiation registries, Health Canada Patent Register / DPD / CSP, and EU EMA EPAR &amp; biosimilar registries). These services never collect, store, or process patient health information (PHI) or personal data.</p>
 
         <h2 id="requests">3. Request Handling &amp; Authentication</h2>
-        <p>Authentication (OAuth 2.0 or Apify API token), billing, and Actor run execution are managed by Apify under Apify's platform security and retention policies. Query parameters submitted by API callers or AI agents (such as drug names, filters, or sorting options) are used solely to compute the requested structured JSON output. NSFC Labs operates no separate tracking database and never sells or shares request logs.</p>
+        <p>Authentication (OAuth 2.0 or Apify API token), billing, and Actor run execution are managed by Apify under Apify&#39;s platform security and retention policies. Query parameters submitted by API callers or AI agents (such as drug names, filters, or sorting options) are used solely to compute the requested structured JSON output. NSFC Labs operates no separate tracking database and never sells or shares request logs.</p>
 
-        <h2 id="contact">4. Support &amp; Contact</h2>
+        <h2 id="analytics">4. Website Analytics &amp; Funnel Counts</h2>
+        <p>We measure site usage on <code>labs.nsfc.app</code> with a minimal first-party counter designed for zero personal tracking:</p>
+
+        <div class="privacy-facts">
+          <div class="privacy-fact">
+            <strong>Zero cookies or local storage</strong>
+            <p>Our analytics script never reads or writes cookies, <code>localStorage</code>, <code>sessionStorage</code>, or device fingerprints.</p>
+          </div>
+          <div class="privacy-fact">
+            <strong>Zero IP addresses or visitor IDs</strong>
+            <p>Our Cloudflare D1 counter stores daily integer totals only, with no IP addresses, user IDs, or cross-session tracking.</p>
+          </div>
+          <div class="privacy-fact">
+            <strong>Zero search text or drug names sent</strong>
+            <p>Queries typed into the 571-drug screener and selected molecules stay in your browser and never leave on analytics calls.</p>
+          </div>
+          <div class="privacy-fact">
+            <strong>GPC, DNT, and zero ad trackers</strong>
+            <p>Global Privacy Control and Do Not Track disable counting automatically, and no third-party advertising pixels are loaded.</p>
+          </div>
+        </div>
+
+        <p><strong>What is counted.</strong> Each event sends a fixed four-part code (<code>source|page|event|mode</code>) to our Cloudflare Worker counter (<code>haverford-funnel</code>), which increments a daily aggregate row by broad referral category (such as <code>chatgpt</code>, <code>perplexity</code>, <code>bing</code>, <code>google</code>, <code>github</code>, <code>glama</code>, or <code>direct</code>), page section (<code>labs</code>, <code>drugs</code>, <code>dossier</code>, <code>dataset</code>, or <code>jira</code>), and anonymized action category (page visit, screener search used, drug preview opened, MCP install link clicked, config or prompt copied, dataset link clicked, or outbound store link clicked). Each event is counted at most once per page load.</p>
+
+        <p><strong>Network delivery and optional Vercel Insights.</strong> Hosting and edge network providers (Vercel and Cloudflare) transiently process standard HTTP connection headers to route requests and mitigate abuse. The script also keeps a zero-cookie event queue compatible with first-party Vercel Web Analytics (<code>/_vercel/insights/script.js</code>) if enabled on the Vercel project.</p>
+
+        <p><strong>Opt-out and inspection.</strong> Enable Global Privacy Control (GPC) or Do Not Track (DNT) in your browser to disable all counting. Counting is always disabled on <code>/privacy</code> pages. To inspect the exact payloads locally without affecting live counts, append <code>?debug_analytics=1</code> to any page URL on <code>labs.nsfc.app</code>.</p>
+
+        <h2 id="contact">5. Support &amp; Contact</h2>
         <p>For data provenance questions, privacy inquiries, or security disclosures, contact <a href="mailto:support@nsfc.app">support@nsfc.app</a>.</p>
       </article>
     </div>
@@ -78,9 +111,11 @@
     <div class="footer-inner">
       <span>&copy; 2026 NSFC Labs</span>
       <div class="footer-links">
+        <a href="/drugs">Drug Screener</a>
         <a href="/privacy/headervault">HeaderVault Privacy</a>
         <a href="/privacy/tabvault">TabVault Privacy</a>
         <a href="/privacy/mcpguard">MCPGuard Privacy</a>
+        <a href="/privacy/sprint-debrief">Sprint Debrief Privacy</a>
       </div>
     </div>
   </footer>

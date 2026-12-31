@@ -38,7 +38,13 @@ for (const drug of featured) {
   }
   let html = fs.readFileSync(filePath, 'utf8');
 
-  // 1. Ensure /mcp-install.js script tag is loaded in <head>
+  // 1. Ensure /analytics.js and /mcp-install.js script tags are loaded in <head>
+  if (!html.includes('/analytics.js')) {
+    html = html.replace(
+      '<script defer src="/site.js"></script>',
+      '<script defer src="/analytics.js"></script>\n  <script defer src="/site.js"></script>'
+    );
+  }
   if (!html.includes('/mcp-install.js')) {
     html = html.replace(
       '<script defer src="/site.js"></script>',

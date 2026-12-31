@@ -261,6 +261,13 @@
         let timer;
         copyBtn.addEventListener('click', async () => {
           const text = preview.textContent || '';
+          if (typeof window !== 'undefined' && window.NSFC_ANALYTICS) {
+            const activePreset = box.querySelector('.prompt-preset-btn.active');
+            window.NSFC_ANALYTICS.track('copy_prompt', activePreset ? activePreset.dataset.style : 'full');
+            if (copyBtn.closest && copyBtn.closest('.drawer-lock-card')) {
+              window.NSFC_ANALYTICS.track('locked_cta', 'copy_prompt');
+            }
+          }
           try {
             await navigator.clipboard.writeText(text);
             clearTimeout(timer);

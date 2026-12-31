@@ -17,7 +17,7 @@
   - **功能**：构建严格编码并经单测校验的官方深链生成器（`cursor://anysphere.cursor-deeplink/mcp/install?...`、`vscode:mcp/install?...`），覆盖首页配置区、`/drugs` 药物抽屉及所有重磅药详页；新增按当前选中药物动态生成的「一键复制 Claude / Cursor 查药 Prompt」及清晰 2 步免费 Apify 额度上手引导。
   - **UI 与验收**：统一暖纸/细线/靛蓝按钮层级，移动端不换行裁切；deeplink 编解码往返单测全绿；`look.mjs` 1440px / 390px 视觉验收后部署上线。
 
-- [ ] **Task 3 — 零 Cookie 第一方访问统计 + 全链路转化漏斗埋点**
+- [x] **Task 3 — 零 Cookie 第一方访问统计 + 全链路转化漏斗埋点**
   - **功能**：启用第一方、零 Cookie、免费额度的 **Vercel Web Analytics**（`/_vercel/insights/script.js`）并在 `site.js` 封装轻量化漏斗事件层（追踪搜索、药物预览、锁定字段点击、Cursor/VS Code/JSON/Glama/Apify 安装点击、数据包 CTA 点击、Prompt 复制），内置 `?debug_analytics=1` 本地校验；同步诚实更新 `/privacy` 隐私说明（零 Cookie、零 IP 存储、零跨站广告追踪）。
   - **验收标准**：单测校验全部埋点事件与降级容错（断网/拦截器不抛异常）；线上验证脚本 `HTTP 200`、控制台 0 报错。
 
@@ -48,3 +48,8 @@
   2. `/drugs` 查询台与右侧预览抽屉（`drugs/index.html`、`drugs/screener.js`）：任意点开 571 款药的抽屉均自带该药专属 1-Click 安装与 3 档 Prompt 沙盒，底部 CTA 同步升级。
   3. 12 个重磅药详页：编写幂等脚本 `scripts/sync_dossier_installers.mjs` 批量同步 `/mcp-install.js` 与对应药物专属 `data-mcp-sandbox`。
 - **自动化测试与视觉验收**：`node --test scripts/test_drug_index.mjs scripts/test_mcp_install.mjs` **12/12 PASS**（含全部 6 组服务端点 Cursor/VS Code 往返解码断言与 12 详页全检）；`look.mjs` 覆盖 `/`, `/drugs/`, `/drugs/?drug=xarelto`, `/drugs/ozempic/` 全部 5 视口 **0 `FIX`**，目检抓出并修复了 `.drug-cta-band` 样式层叠覆盖 `.drug-cta-sandbox` 导致的标题缩进问题及 320px 标题折行。
+
+### 2026-12-31 · Task 3 已完成并上线生产（零 Cookie 第一方访问统计 + 全链路转化漏斗埋点）
+- **第一方零 Cookie 埋点层**：新建 `analytics.js`（UMD，零 Cookie、零 `localStorage`/`sessionStorage`、零 IP 存储、不回传原始 URL/搜索词/药名，尊重 GPC 与 DNT 且 `/privacy` 路由静默），全站 17 个 HTML 入口页（含 `/`、`/drugs`、12 篇重磅药详页、`/sprint-debrief`、`/privacy`）统一挂载并从 `site.js` 剥离旧版重复内联计数；完整埋点覆盖 `visit`、`drug_search`（防抖搜索/快捷 chip/筛选/首页快查）、`drug_preview`（抽屉预览）、`locked_cta`（锁定 74 字段卡内转化点击）、`install_cursor`、`install_vscode`、`copy_config`、`copy_prompt`、`glama`、`apify`、`dataset_cta`、`github`、`outbound`，并支持 AI 搜索引擎来源识别（`chatgpt`、`perplexity`、`claude`、`glama`、`duckduckgo`、`bing`、`google` 等）与内置 `?debug_analytics=1` 暖纸胶囊调试浮层（默认折叠不遮挡交互，自动切入 `test` 模式不污染正式计数）。
+- **Cloudflare D1 漏斗后端同步升级 + Vercel Analytics 桥接**：扩展 `conversion/worker.mjs` 与 `conversion/panel.js` 白名单（新增 `drugs`/`dossier`/`dataset` 页面类别、5 个 AI 搜索来源与 9 个 `labs.nsfc.app` 专属隔离事件）并经 `wrangler deploy` 上线；预置无 404 报错的 `window.va` Vercel Web Analytics 桥接（待你在浏览器登录 Vercel Dashboard 点击 Enable 后一步开启即可，不引入未开启时的 404 控制台报错）。
+- **隐私政策诚实更新与验收**：更新 `/privacy`（新增第 4 节 Website Analytics & Funnel Counts 含 4 项零追踪事实卡、字段说明与 `?debug_analytics=1` 检验方法）；`node --test scripts/test_drug_index.mjs scripts/test_mcp_install.mjs scripts/test_analytics.mjs` **20/20 PASS**（含 65 条真实 `analytics.js → worker.mjs` 契约回放 `HTTP 204` + 断网/拦截器零异常容错），`conversion` 全部 4 套回归测试全绿；`look.mjs` 覆盖 `/privacy/`、`/drugs/?debug_analytics=1`、`/` 全部 5 视口 **0 `FIX`**。

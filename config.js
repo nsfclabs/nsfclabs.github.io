@@ -121,6 +121,9 @@
     let reset;
     button.addEventListener('click', async () => {
       const text = button.dataset.url || panel.textContent;
+      if (window.NSFC_ANALYTICS) {
+        window.NSFC_ANALYTICS.track('copy_config', button.dataset.url ? 'endpoint_url' : activeFormat);
+      }
       try {
         await navigator.clipboard.writeText(text);
         if (!button.dataset.url && text !== panel.textContent) return;
