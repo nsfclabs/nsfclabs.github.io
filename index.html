@@ -77,11 +77,27 @@
             <p>Connect Claude Desktop, Cursor, Windsurf or ChatGPT to the Apify MCP gateway. Pay per record with no start fee.</p>
           </div>
           <div class="sec-links">
-            <a class="text-link" href="/drugs">Browse 12 live drug dossiers <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+            <a class="text-link" href="/drugs">Screen 571 drugs (no login) <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
             <a class="text-link" href="https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix" target="_blank" rel="noopener">Glama Directory <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
             <a class="text-link" href="https://apify.com/nsfclabs" target="_blank" rel="noopener">View all on Apify <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
           </div>
         </div>
+
+        <form class="home-lookup" action="/drugs" method="get" role="search" aria-label="Look up any of 571 drugs">
+          <div class="home-lookup-top">
+            <label class="home-lookup-label" for="home-drug-q">Instant lookup across 571 drugs <span>No login or API token</span></label>
+            <div class="home-lookup-chips">
+              <a href="/drugs?q=Xarelto">Xarelto</a>
+              <a href="/drugs?q=Trelegy+Ellipta">Trelegy Ellipta</a>
+              <a href="/drugs?q=Humira">Humira</a>
+              <a href="/drugs?q=Verzenio">Verzenio</a>
+            </div>
+          </div>
+          <div class="home-lookup-bar">
+            <input id="home-drug-q" name="q" type="search" placeholder="Search brand, EU/CA name, ingredient, or ATC (e.g. Ozempic, Vyndaqel, semaglutide)..." autocomplete="off" />
+            <button class="btn primary-indigo" type="submit">Look up</button>
+          </div>
+        </form>
 
         <div class="mcp-list">
           <article class="mcp-row">
