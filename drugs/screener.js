@@ -267,12 +267,22 @@
           'CMS Part D vs. Part B spend split, beneficiary counts, YoY growth, 30-day MFP price & revenue at risk',
         ];
 
-    const primaryAction = drug.slug
-      ? `<a class="btn primary-indigo" href="/drugs/${escHtml(drug.slug)}">Open full free dossier &rarr;</a>`
-      : `<a class="btn primary-indigo" href="https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix" target="_blank" rel="noopener">Query full 74-field dossier via MCP</a>`;
+    const mcpApi = (typeof globalThis !== 'undefined' && globalThis.NSFC_MCP) || null;
+    const cursorHref = mcpApi ? mcpApi.buildCursorDeeplink('g3') : 'https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix';
+    const vscodeHref = mcpApi ? mcpApi.buildVscodeDeeplink('g3') : '/#pharma-mcp';
+    const sandboxHtml = mcpApi
+      ? mcpApi.renderPromptSandboxHtml(drug, { idPrefix: `drawer-sb-${drug.id}`, serverKey: 'g3' })
+      : `<div class="drawer-actions">
+          <a class="btn primary-indigo" href="${escHtml(cursorHref)}">Install in Cursor</a>
+          <button class="btn secondary-light" type="button" id="drawer-copy-prompt" data-drug-id="${escHtml(drug.id)}">Copy Claude / Cursor prompt</button>
+        </div>`;
+
+    const featuredTopBtn = drug.slug
+      ? `<a class="btn primary-indigo drawer-full-link" href="/drugs/${escHtml(drug.slug)}">Open full free dossier for ${escHtml(drug.brand)} &rarr;</a>`
+      : '';
 
     const secondaryDossierNote = drug.slug
-      ? `<p class="drawer-free-note">Complete 13-database snapshot is published free for ${escHtml(drug.brand)}. Open the dossier page or query live updates via MCP.</p>`
+      ? `<p class="drawer-free-note">Complete 13-database snapshot is published free for ${escHtml(drug.brand)}. Open the full dossier page or install the MCP server to query live updates.</p>`
       : `<p class="drawer-lock-lead">Full 74-field regulatory breakdown for <strong>${escHtml(drug.brand)}</strong> is served live via MCP ($0.008/dossier on Apify/Glama, free tier covers testing) or as part of the full ${escHtml(meta ? meta.totalDrugs : 571)}-drug CSV export:</p>`;
 
     const mailSubject = encodeURIComponent(`Full ${meta ? meta.totalDrugs : 571}-Drug G3 Dataset Inquiry (${drug.brand})`);
@@ -289,6 +299,8 @@
         </div>
         <button class="drawer-close" type="button" id="drawer-close-btn" aria-label="Close preview">&times;</button>
       </div>
+
+      ${featuredTopBtn}
 
       <div class="drawer-kpis">
         <div class="drawer-kpi">
@@ -322,20 +334,17 @@
       <div class="drawer-lock-card">
         <div class="drawer-lock-head">
           <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>
-          <span>${drug.slug ? 'Full Dossier &amp; Live MCP Feed' : 'Included in Full 74-Field Dossier'}</span>
+          <span>${drug.slug ? '1-Click MCP Install &amp; Live Prompt' : 'Included in Full 74-Field Dossier'}</span>
         </div>
         ${secondaryDossierNote}
         ${drug.slug ? '' : `<ul class="drawer-lock-list">${lockedList.map((x) => `<li>${escHtml(x)}</li>`).join('')}</ul>`}
-        <div class="drawer-actions">
-          ${primaryAction}
-          <button class="btn secondary-light" type="button" id="drawer-copy-prompt" data-drug-id="${escHtml(drug.id)}">Copy Claude / Cursor prompt</button>
-        </div>
+        ${sandboxHtml}
         <div class="drawer-sublinks">
-          <a href="/#pharma-mcp">View MCP JSON config</a>
+          <a href="/#pharma-mcp">JSON &amp; npx config</a>
           <span>&middot;</span>
-          <a href="https://apify.com/nsfclabs/global-g3-matrix" target="_blank" rel="noopener">Run on Apify</a>
+          <a href="https://apify.com/nsfclabs/global-g3-matrix" target="_blank" rel="noopener">Apify Store</a>
           <span>&middot;</span>
-          <a href="mailto:support@nsfc.app?subject=${mailSubject}&amp;body=${mailBody}">Request full 571-drug CSV</a>
+          <a href="mailto:support@nsfc.app?subject=${mailSubject}&amp;body=${mailBody}">Request 571-drug CSV</a>
         </div>
       </div>
     `;
@@ -431,6 +440,9 @@
       if (closeBtn) {
         closeBtn.addEventListener('click', closeDrawer);
         closeBtn.focus();
+      }
+      if (typeof window !== 'undefined' && window.NSFC_MCP) {
+        window.NSFC_MCP.wirePromptSandbox(drawerBody);
       }
       const copyBtn = document.getElementById('drawer-copy-prompt');
       if (copyBtn) {

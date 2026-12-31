@@ -13,7 +13,7 @@
   - **UI 与交互**：将 `/drugs` 升级为杂志感工作台（`/` 快捷键聚焦模糊搜索、热门药快查 chip、多维过滤与排序、分页与实时统计、点击任意药展开精致侧抽屉/内联详情卡：含三洲 LOE 对比可视化条、医保/IRA 摘要、锁定字段透明引导与 CTA）；首页 Hero 同步加入免登录快速查药入口直达 `/drugs?q=...`。
   - **验收标准**：数据与搜索/URL 还原自动化单测全绿；`look.mjs` 1440px / 390px 视觉验收 0 `FIX` 0 溢出；Vercel 生产部署后实测 `HTTP 200`。
 
-- [ ] **Task 2 — 1-Click MCP 客户端安装器（Cursor / VS Code / Claude Desktop）+ 动态药物 Prompt 沙盒**
+- [x] **Task 2 — 1-Click MCP 客户端安装器（Cursor / VS Code / Claude Desktop）+ 动态药物 Prompt 沙盒**
   - **功能**：构建严格编码并经单测校验的官方深链生成器（`cursor://anysphere.cursor-deeplink/mcp/install?...`、`vscode:mcp/install?...`），覆盖首页配置区、`/drugs` 药物抽屉及所有重磅药详页；新增按当前选中药物动态生成的「一键复制 Claude / Cursor 查药 Prompt」及清晰 2 步免费 Apify 额度上手引导。
   - **UI 与验收**：统一暖纸/细线/靛蓝按钮层级，移动端不换行裁切；deeplink 编解码往返单测全绿；`look.mjs` 1440px / 390px 视觉验收后部署上线。
 
@@ -40,3 +40,11 @@
 - **数据底座**：新建 `scripts/build_drug_index.mjs`，从 13 官库 `global-g3-pharma-patent-cliff-matrix` 实时构建 `data/g3-index.json`（571 药、\$231.5B 2024 CMS 医保花费、75 款 IRA 双悬崖、37 款 IRA 谈判药、23 款海外已有仿制药美国仍垄断、186 款生物药、12 款免费全量详页；261.2 KB 静态 JSON），并将完整 74 字段原始快照独立保存在站外 `../data/g3_full_snapshot.json`（1.81 MB），严格隔离深层专利/CSP/竞争者/MFP 明细不泄露至前端索引。
 - **核心功能与 UI**：新建 `drugs/screener.js` 并升级 `drugs/index.html`、`index.html` 与 `styles.css`，落地免登录模糊搜索（支持品牌、EU/CA 异名如 `Vyndaqel → Vyndamax`、活性成分、赞助商、ATC 码、多词组合与 `/` 快捷键）、实时汇总计数与筛选排序、25 条/页分页、可分享 URL 状态（`?q=&filter=&sort=&drug=`）、以及暖纸细线风格右侧详情预览抽屉（三洲 US/CA/EU LOE 时间轴 + IRA 年份刻度 + 透明锁定字段转化卡 + 一键复制该药专属 Claude/Cursor Prompt）；首页 `#pharma-mcp` 同步新增免登录快查入口。
 - **自动化测试与视觉验收**：`node --test scripts/test_drug_index.mjs` **6/6 PASS**；`look.mjs` 覆盖 `/`, `/drugs/`, `/drugs/?drug=xarelto` 全部 5 视口（1440/1024/768/390/320px）**0 `FIX`**，并逐帧目检修复了 4 处细节（空搜索框隐藏 `×`、1440px 表格 9 列全显零裁切、390px 抽屉 2×2 KPI 让时间轴直出首屏、去除 EMA 冗余括号与剂型大小写统一）。
+
+### 2026-12-30 · Task 2 已完成并上线生产（1-Click MCP 客户端安装器 + 动态查药 Prompt 沙盒）
+- **协议级共享模块**：新建 `mcp-install.js`（UMD，浏览器与 Node 双端可测），按官方协议严格实现 Cursor Base64 深链（`cursor://anysphere.cursor-deeplink/mcp/install?name=...&config=...`）、VS Code URL 编码 JSON 深链（`vscode:mcp/install?{name,type:"http",url}`）、三模式配置生成（`OAuth` / `Bearer` / `Claude Desktop npx`）以及按药动态切换的 3 档 Prompt 沙盒（Full 74-field dossier / US vs CA/EU gap / Medicare IRA risk）。
+- **全站三处入口打通**：
+  1. 首页 `index.html` + `config.js`：Hero MCP 配置卡新增 `OAuth | Bearer | Claude npx` 切换、动态绑定当前 Tab 的 `Install in Cursor` / `Install in VS Code` 一键按钮及 2 步免费 Apify 额度提示；5 条服务端点行全部挂载直连 Cursor 安装按钮。
+  2. `/drugs` 查询台与右侧预览抽屉（`drugs/index.html`、`drugs/screener.js`）：任意点开 571 款药的抽屉均自带该药专属 1-Click 安装与 3 档 Prompt 沙盒，底部 CTA 同步升级。
+  3. 12 个重磅药详页：编写幂等脚本 `scripts/sync_dossier_installers.mjs` 批量同步 `/mcp-install.js` 与对应药物专属 `data-mcp-sandbox`。
+- **自动化测试与视觉验收**：`node --test scripts/test_drug_index.mjs scripts/test_mcp_install.mjs` **12/12 PASS**（含全部 6 组服务端点 Cursor/VS Code 往返解码断言与 12 详页全检）；`look.mjs` 覆盖 `/`, `/drugs/`, `/drugs/?drug=xarelto`, `/drugs/ozempic/` 全部 5 视口 **0 `FIX`**，目检抓出并修复了 `.drug-cta-band` 样式层叠覆盖 `.drug-cta-sandbox` 导致的标题缩进问题及 320px 标题折行。

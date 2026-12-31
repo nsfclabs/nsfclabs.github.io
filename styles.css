@@ -591,6 +591,64 @@ body.drawer-open { overflow: hidden; }
   .drug-drawer, .drawer-backdrop { transition: none; }
 }
 
+/* Task 2: 1-Click MCP Client Installer & Dynamic Prompt Sandbox */
+.protocol-split { justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.protocol-label { display: inline-flex; align-items: center; gap: 6px; }
+.cfg-formats { display: inline-flex; gap: 4px; background: #efede7; padding: 3px; border-radius: 8px; }
+.cfg-format-btn {
+  border: 0; background: transparent; color: var(--muted);
+  font: inherit; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 6px; cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.cfg-format-btn:hover { color: var(--ink); }
+.cfg-format-btn.active { background: #ffffff; color: var(--ink); box-shadow: 0 1px 2px rgba(26,25,23,0.08); }
+.hero-install-row {
+  display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap;
+}
+.hero-install-row .btn {
+  flex: 1 1 170px; justify-content: center; min-height: 40px; font-size: 13.5px; gap: 7px;
+}
+.hint a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.hint a:hover { text-decoration: underline; }
+
+.drawer-full-link { width: 100%; justify-content: center; min-height: 42px; font-size: 14px; }
+
+.drug-cta-band.drug-cta-sandbox {
+  flex-direction: column; align-items: stretch; gap: 18px;
+}
+.cta-sandbox-top {
+  width: 100%; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap;
+}
+.cta-sandbox-top > div { flex: 1 1 420px; min-width: 0; }
+.cta-sandbox-top > .btn { flex: 0 0 auto; }
+.mcp-sandbox { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.mcp-install-row { display: flex; gap: 9px; flex-wrap: wrap; }
+.mcp-install-row .btn { min-height: 40px; font-size: 13.5px; gap: 7px; }
+.mcp-steps-note { font-size: 13px; color: var(--muted); line-height: 1.45; }
+.mcp-steps-note strong { color: var(--ink); }
+.prompt-sandbox-box {
+  background: #fbfaf8; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-width: 0;
+}
+.prompt-sandbox-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; border-bottom: 1px solid var(--line); background: #ffffff;
+}
+.prompt-presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.prompt-preset-btn {
+  border: 1px solid var(--line); background: #fbfaf8; color: var(--secondary);
+  font: inherit; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.prompt-preset-btn:hover { border-color: #c9c4ba; color: var(--ink); }
+.prompt-preset-btn.active { background: #1a1917; border-color: #1a1917; color: #ffffff; }
+.prompt-preview {
+  margin: 0; padding: 13px 14px; font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12.5px; line-height: 1.55; color: var(--ink);
+  white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+}
+.drawer-lock-card .mcp-install-row .btn { flex: 1 1 140px; justify-content: center; font-size: 13px; padding-inline: 11px; }
+.drawer-lock-card .prompt-preview { font-size: 12px; padding: 11px 12px; }
+
 .drug-chip {
   display: inline-block; padding: 3px 9px; border-radius: 7px; font-size: 12px; font-weight: 600; white-space: nowrap;
 }

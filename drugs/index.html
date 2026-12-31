@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="/assets/font.css" />
   <link rel="stylesheet" href="/styles.css" />
   <script defer src="/site.js"></script>
+  <script defer src="/mcp-install.js"></script>
   <script defer src="/drugs/screener.js"></script>
 </head>
 <body>
@@ -268,16 +269,15 @@
         <nav class="drug-pagination" id="drug-pagination" aria-label="Drug list pagination" hidden></nav>
       </section>
 
-      <section class="drug-cta-band">
-        <div>
-          <h2>Need all 74 regulatory fields live in Claude, Cursor, or Excel?</h2>
-          <p>The screener shows trilateral summary dates and Medicare spend. Connect the Global G3 MCP server ($0.008/dossier, free Apify tier covers test runs) for patent numbers, Paragraph IV ANDA counts, Health Canada CSP checks, and named EU biosimilars.</p>
+      <section class="drug-cta-band drug-cta-sandbox" aria-labelledby="screener-mcp-heading">
+        <div class="cta-sandbox-top">
+          <div>
+            <h2 id="screener-mcp-heading">Query all 74 fields live via MCP</h2>
+            <p>Install the hosted Global G3 MCP server in one click ($0.008/dossier; Apify&#39;s free monthly credits cover test runs) to pull patent numbers, Paragraph IV ANDAs, Health Canada CSP checks, and named EU biosimilars.</p>
+          </div>
+          <a class="btn secondary-light" href="/#pharma-mcp">View JSON &amp; npx config</a>
         </div>
-        <div class="drug-cta-actions">
-          <a class="btn primary-indigo" href="https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix" target="_blank" rel="noopener">Try on Glama <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
-          <a class="btn secondary-light" href="https://apify.com/nsfclabs/global-g3-matrix" target="_blank" rel="noopener">Apify Store <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
-          <a class="btn secondary-light" href="/#pharma-mcp">Copy MCP JSON</a>
-        </div>
+        <div data-mcp-sandbox data-brand="Ozempic" data-ing="Semaglutide" data-server="g3"></div>
       </section>
     </div>
   </main>
