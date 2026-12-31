@@ -283,7 +283,7 @@
 
     const secondaryDossierNote = drug.slug
       ? `<p class="drawer-free-note">Complete 13-database snapshot is published free for ${escHtml(drug.brand)}. Open the full dossier page or install the MCP server to query live updates.</p>`
-      : `<p class="drawer-lock-lead">Full 74-field regulatory breakdown for <strong>${escHtml(drug.brand)}</strong> is served live via MCP ($0.008/dossier on Apify/Glama, free tier covers testing) or as part of the full ${escHtml(meta ? meta.totalDrugs : 571)}-drug CSV export:</p>`;
+      : `<p class="drawer-lock-lead">Full 74-field regulatory breakdown for <strong>${escHtml(drug.brand)}</strong> is served live via MCP ($0.04/dossier on Apify/Glama; free tier previews up to 15 dossiers/run) or as part of the full ${escHtml(meta ? meta.totalDrugs : 571)}-drug CSV export:</p>`;
 
     const mailSubject = encodeURIComponent(`Full ${meta ? meta.totalDrugs : 571}-Drug G3 Dataset Inquiry (${drug.brand})`);
     const mailBody = encodeURIComponent(`Hi NSFC Labs,\n\nI previewed ${drug.brand} (${drug.ing}) on labs.nsfc.app/drugs and would like access to the full 74-field ${meta ? meta.totalDrugs : 571}-drug CSV/Excel dataset.`);

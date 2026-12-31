@@ -66,7 +66,7 @@ for (const drug of featured) {
         <div class="cta-sandbox-top">
           <div>
             <h2 id="mcp-sandbox-heading">Query ${escText(drug.brand)} live via MCP</h2>
-            <p>Connect the 13-database Global G3 MCP server to Cursor, VS Code, or Claude Desktop in one click, then paste the ${escText(drug.brand)} prompt below ($0.008/dossier; Apify&#39;s free monthly credits cover test runs).</p>
+            <p>Connect the 13-database Global G3 MCP server to Cursor, VS Code, or Claude Desktop in one click, then paste the ${escText(drug.brand)} prompt below ($0.04/dossier; free tier previews up to 15 dossiers/run).</p>
           </div>
           <a class="btn secondary-light" href="/drugs">Screen all 571 drugs</a>
         </div>
