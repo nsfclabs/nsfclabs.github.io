@@ -12,7 +12,7 @@
   if (!tabs.length || !panel || !copyConfig) return;
 
   const urls = endpoints.map((button) => button.dataset.url);
-  const suiteUrl = urls[0] + urls.slice(1).map((url) => ',' + new URL(url).searchParams.get('actors')).join('');
+  const suiteUrl = urls[0] + urls.slice(1).map((url) => ',' + new URL(url).searchParams.get('tools')).join('');
   const fallbackConfigs = {
     g3: ['nsfclabs-global-g3', urls[0]],
     fda: ['nsfclabs-us-fda', urls[1]],
@@ -67,9 +67,9 @@
 
     if (hintEl) {
       if (activeFormat === 'oauth') {
-        hintEl.innerHTML = '<strong>2-step setup:</strong> Click Install for browser OAuth with Apify&#39;s free monthly credits, or switch to <code>Bearer</code> for token auth.';
+        hintEl.innerHTML = '<strong>2-step setup:</strong> Sign in with Apify through your browser, or switch to <code>Bearer</code> for token auth.';
       } else if (activeFormat === 'stdio') {
-        hintEl.innerHTML = 'Runs locally on Node 18+ with zero npm installs. Replace <code>YOUR_APIFY_TOKEN</code> with your <a href="https://console.apify.com/settings/integrations?createApiToken=true&amp;for=MCP" target="_blank" rel="noopener">Apify API token</a>.';
+        hintEl.innerHTML = 'Runs via npx on Node 18+. Replace <code>YOUR_APIFY_TOKEN</code> with your <a href="https://console.apify.com/settings/integrations?createApiToken=true&amp;for=MCP" target="_blank" rel="noopener">Apify API token</a>.';
       } else {
         hintEl.innerHTML = 'Replace <code>YOUR_APIFY_TOKEN</code> with your <a href="https://console.apify.com/settings/integrations?createApiToken=true&amp;for=MCP" target="_blank" rel="noopener">Apify API token</a> (free monthly tier covers testing).';
       }

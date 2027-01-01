@@ -10,36 +10,36 @@
       "identifier": "urn:air:nsfc.app:mcp:global-g3-matrix",
       "type": "application/mcp-server-card+json",
       "url": "https://labs.nsfc.app/.well-known/mcp/global-g3-matrix.json",
-      "displayName": "Global Pharma Patent Cliff & IRA Matrix (US, EU, Canada)",
-      "description": "Joins 13 US FDA, CMS Medicare Part D/B, Health Canada, and EU EMA databases into a single trilateral loss-of-exclusivity dossier per drug."
+      "displayName": "Global G3 Matrix | Drug Patent Expiry & Medicare IRA",
+      "description": "Compare US, Canada and EU drug patent dates, competition and Medicare prices by brand or ingredient."
     },
     {
       "identifier": "urn:air:nsfc.app:mcp:us-fda-patent-cliff",
       "type": "application/mcp-server-card+json",
       "url": "https://labs.nsfc.app/.well-known/mcp/us-fda-patent-cliff.json",
-      "displayName": "US FDA Patent Cliff & Medicare IRA Intelligence",
-      "description": "Fuses FDA Orange Book, Purple Book, Paragraph IV challenges, openFDA drug shortages, and CMS Medicare Part D & B IRA negotiation risk."
+      "displayName": "FDA Drug Patent Expiry & Medicare IRA Prices",
+      "description": "Search FDA Orange Book patents, Purple Book biologics, Paragraph IV signals and Medicare IRA prices."
     },
     {
       "identifier": "urn:air:nsfc.app:mcp:health-canada-patent-cliff",
       "type": "application/mcp-server-card+json",
       "url": "https://labs.nsfc.app/.well-known/mcp/health-canada-patent-cliff.json",
-      "displayName": "Health Canada Patent Cliff & CSP Intelligence",
-      "description": "Joins the Health Canada Patent Register, Certificates of Supplementary Protection (CSP), 8-year Data Protection, and live DPD generics."
+      "displayName": "Health Canada Drug Patents, CSP & Generic Competition",
+      "description": "Search Health Canada by drug name or DIN for patents, CSP dates and marketed generic matches."
     },
     {
       "identifier": "urn:air:nsfc.app:mcp:us-canada-loe-arbitrage",
       "type": "application/mcp-server-card+json",
       "url": "https://labs.nsfc.app/.well-known/mcp/us-canada-loe-arbitrage.json",
-      "displayName": "US-Canada Pharma Exclusivity Arbitrage",
-      "description": "Quantifies cross-border US vs. Canada loss-of-exclusivity spreads, early Canadian generic entry, and Medicare IRA dual-cliff exposure."
+      "displayName": "US vs Canada Drug Patent Expiry & Generic Competition",
+      "description": "Compare FDA drug patents with Canadian DINs, generic matches and supplementary protection dates."
     },
     {
       "identifier": "urn:air:nsfc.app:mcp:us-eu-loe-arbitrage",
       "type": "application/mcp-server-card+json",
       "url": "https://labs.nsfc.app/.well-known/mcp/us-eu-loe-arbitrage.json",
-      "displayName": "US-EU Pharma & Biosimilar Exclusivity Arbitrage",
-      "description": "Pairs US FDA exclusivities and Medicare spend against EU EMA EPAR feeds, ATC-verified EU biosimilars, 10-year Orphan exclusivity, and EU shortages."
+      "displayName": "US vs EU Drug Patents, Biosimilars & Exclusivity",
+      "description": "Match FDA applications with EMA products. Check biosimilar matches and EU regulatory exclusivity."
     }
   ]
 }

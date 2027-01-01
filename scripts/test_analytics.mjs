@@ -28,6 +28,10 @@ test('classifyPage categorizes all labs.nsfc.app routes accurately', () => {
 
 test('classifySource attributes AI search engines, search engines, MCP directories, and UTMs safely', () => {
   const cases = [
+    [{ search: '?utm_source=chatgpt.com' }, 'chatgpt'],
+    [{ search: '?utm_source=chatgpt.com.example.org' }, 'direct'],
+    [{ search: '?utm_source=perplexity.ai' }, 'perplexity'],
+    [{ search: '?utm_source=claude.ai' }, 'claude'],
     [{ referrer: 'https://chatgpt.com/c/123' }, 'chatgpt'],
     [{ referrer: 'https://chat.openai.com/' }, 'chatgpt'],
     [{ referrer: 'https://www.perplexity.ai/search/ozempic-patent' }, 'perplexity'],
@@ -282,4 +286,11 @@ test('all HTML entrypoints load /analytics.js and /privacy honestly discloses ze
   assert.ok(/Zero IP addresses/i.test(privacyHtml), 'privacy/index.html must state zero IP storage');
   assert.ok(privacyHtml.includes('debug_analytics=1'), 'privacy/index.html must document ?debug_analytics=1');
   assert.ok(privacyHtml.includes('Global Privacy Control'), 'privacy/index.html must document GPC opt-out');
+});
+
+test('Payhip research offer is a checkout click only, separate from sample and pack-anchor interest', () => {
+  assert.deepEqual(analytics.classifyLinkEvent('https://payhip.com/b/38gSp','https://labs.nsfc.app',false), ['outbound','payhip']);
+  assert.deepEqual(analytics.classifyLinkEvent('/drugs/sample.csv','https://labs.nsfc.app',false), ['dataset_cta']);
+  assert.deepEqual(analytics.classifyLinkEvent('/drugs#research-pack','https://labs.nsfc.app',false), ['dataset_cta']);
+  assert.deepEqual(analytics.classifyLinkEvent('#research-pack','https://labs.nsfc.app',true), ['dataset_cta','locked_cta']);
 });

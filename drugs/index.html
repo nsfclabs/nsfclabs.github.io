@@ -12,7 +12,14 @@
   <script defer src="/analytics.js"></script>
   <script defer src="/site.js"></script>
   <script defer src="/mcp-install.js"></script>
+  <link rel="stylesheet" href="/drugs/pack.css" />
+  <script defer src="/drugs/pack.js"></script>
   <script defer src="/drugs/screener.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "571-Drug US, Canada & EU Patent Cliff & Medicare IRA Screener | NSFC Labs", "url": "https://labs.nsfc.app/drugs", "description": "Free zero-login patent cliff and Medicare IRA screener across 571 trilateral drugs combining 13 US FDA, Health Canada, EU EMA, and CMS Medicare databases.", "publisher": {"@type": "Organization", "name": "NSFC Labs", "url": "https://labs.nsfc.app/"}, "mainEntity": {"@type": "ItemList", "name": "Public drug dossiers", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://labs.nsfc.app/drugs/eliquis", "name": "Eliquis"}, {"@type": "ListItem", "position": 2, "url": "https://labs.nsfc.app/drugs/ozempic", "name": "Ozempic"}, {"@type": "ListItem", "position": 3, "url": "https://labs.nsfc.app/drugs/jardiance", "name": "Jardiance"}, {"@type": "ListItem", "position": 4, "url": "https://labs.nsfc.app/drugs/mounjaro", "name": "Mounjaro"}, {"@type": "ListItem", "position": 5, "url": "https://labs.nsfc.app/drugs/keytruda", "name": "Keytruda"}, {"@type": "ListItem", "position": 6, "url": "https://labs.nsfc.app/drugs/biktarvy", "name": "Biktarvy"}, {"@type": "ListItem", "position": 7, "url": "https://labs.nsfc.app/drugs/xtandi", "name": "Xtandi"}, {"@type": "ListItem", "position": 8, "url": "https://labs.nsfc.app/drugs/stelara", "name": "Stelara"}, {"@type": "ListItem", "position": 9, "url": "https://labs.nsfc.app/drugs/skyrizi", "name": "Skyrizi"}, {"@type": "ListItem", "position": 10, "url": "https://labs.nsfc.app/drugs/dupixent", "name": "Dupixent"}, {"@type": "ListItem", "position": 11, "url": "https://labs.nsfc.app/drugs/eylea", "name": "Eylea"}, {"@type": "ListItem", "position": 12, "url": "https://labs.nsfc.app/drugs/ibrance", "name": "Ibrance"}]}}</script>
+  <meta property="og:title" content="571-Drug US, Canada &amp; EU Patent Cliff &amp; Medicare IRA Screener | NSFC Labs" />
+  <meta property="og:url" content="https://labs.nsfc.app/drugs" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Free zero-login patent cliff and Medicare IRA screener across 571 trilateral drugs combining 13 US FDA, Health Canada, EU EMA, and CMS Medicare databases." />
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +34,7 @@
         <a href="/#browser-tools">Browser tools</a>
         <a href="/privacy">Privacy</a>
       </nav>
-      <a class="nav-cta" href="https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix" target="_blank" rel="noopener">Try on Glama <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
+      <a class="nav-cta" href="https://apify.com/nsfclabs/global-g3-matrix" target="_blank" rel="noopener">Run on Apify <svg aria-hidden="true"><use href="/assets/icons.svg#external"/></svg></a>
     </div>
   </header>
 
@@ -37,14 +44,15 @@
       <div class="wrap">
         <a href="/"><svg aria-hidden="true"><use href="/assets/icons.svg#back"/></svg>Developer portal</a>
         <h1>Pharma Patent Cliff <span>Screener</span></h1>
-        <p>Search 571 drugs matched across 13 US FDA, Health Canada, EU EMA, and CMS Medicare databases. No login or API key required to look up LOE dates, IRA status, and cross-border spreads.</p>
+        <p>Explore 571 matched records from the US, Canada and EU. Dates are modeled estimates. The Medicare age screen does not predict CMS selection. <a href="#drug-search" style="color:inherit;text-decoration:underline">Search free</a> &nbsp; · &nbsp; <a href="/compare" style="color:inherit;text-decoration:underline">Compare two drugs</a> &nbsp; · &nbsp; <a href="#guides" style="color:inherit;text-decoration:underline">18 guides</a> &nbsp; · &nbsp; <a href="#screener-mcp-heading" style="color:inherit;text-decoration:underline">Connect Apify MCP</a> &nbsp; · &nbsp; <a href="#research-pack" style="color:inherit;text-decoration:underline">IPAY 2029 Excel pack ($39)</a></p>
       </div>
     </div>
+
 
     <div class="wrap drug-body">
       <section class="drug-kpis" aria-label="Dataset coverage">
         <div class="drug-kpi">
-          <span class="kpi-label">Matched Molecules</span>
+          <span class="kpi-label">Matched records</span>
           <strong class="kpi-val">571</strong>
           <span class="kpi-sub">US FDA &times; Health Canada &times; EU EMA (13 DBs)</span>
         </div>
@@ -54,14 +62,14 @@
           <span class="kpi-sub">Part D &amp; Part B combined federal spend</span>
         </div>
         <div class="drug-kpi">
-          <span class="kpi-label">IRA Dual-Cliff Drugs</span>
+          <span class="kpi-label">IPAY or age before LOE</span>
           <strong class="kpi-val kpi-warn">75</strong>
-          <span class="kpi-sub">Price negotiation hits before US patent LOE</span>
+          <span class="kpi-sub">28 first price years and 47 age estimates precede modeled US expiry</span>
         </div>
         <div class="drug-kpi">
-          <span class="kpi-label">Ex-US Open Monopolies</span>
+          <span class="kpi-label">Ex-US competition</span>
           <strong class="kpi-val kpi-info">23</strong>
-          <span class="kpi-sub">Canada or EU generics live while US is sole-source</span>
+          <span class="kpi-sub">Competitor match in Canada or EU only</span>
         </div>
       </section>
 
@@ -102,7 +110,7 @@
             <div class="drug-filters" role="group" aria-label="Filter drug list">
               <button class="filter-btn active" type="button" data-filter="all">All drugs <span class="filter-count">571</span></button>
               <button class="filter-btn" type="button" data-filter="dossier">Full dossiers <span class="filter-count">12</span></button>
-              <button class="filter-btn" type="button" data-filter="dual">IRA dual cliff <span class="filter-count">75</span></button>
+              <button class="filter-btn" type="button" data-filter="dual">IPAY or age before LOE <span class="filter-count">75</span></button>
               <button class="filter-btn" type="button" data-filter="ira">IRA negotiated <span class="filter-count">37</span></button>
               <button class="filter-btn" type="button" data-filter="asym">Ex-US open <span class="filter-count">23</span></button>
               <button class="filter-btn" type="button" data-filter="bla">Biologics <span class="filter-count">186</span></button>
@@ -112,7 +120,7 @@
 
         <div class="results-bar">
           <div id="drug-results-summary" class="results-summary" aria-live="polite">Showing 12 featured Medicare blockbuster dossiers (loading 571-drug index...)</div>
-          <div class="results-hint">Click any row to inspect LOE timeline &amp; 74-field details</div>
+          <div class="results-hint">Select a row for dates, source notes and an MCP prompt</div>
         </div>
 
         <div class="drug-table-wrap">
@@ -138,7 +146,7 @@
                 <td class="num">2031-02-24 <small>(19 comp)</small></td>
                 <td class="num">2021-05-18 <small>(1 comp)</small></td>
                 <td class="num">10.3y <small>(EU)</small></td>
-                <td><span class="drug-chip chip-warn">IPAY 2026 (56% off)</span></td>
+                <td><span class="drug-chip chip-warn">IPAY 2026 (−56% vs 2023 list)</span></td>
                 <td class="num"><strong>45</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/eliquis">Dossier</a></td>
               </tr>
@@ -149,7 +157,7 @@
                 <td class="num">2026-01-04 <small>(2 comp)</small></td>
                 <td class="num">2028-02-08 <small>(0 comp)</small></td>
                 <td class="num">15.1y <small>(CA)</small></td>
-                <td><span class="drug-chip chip-warn">IPAY 2027 (71% off)</span></td>
+                <td><span class="drug-chip chip-warn">IPAY 2027 (−71% vs 2024 list)</span></td>
                 <td class="num"><strong>76</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/ozempic">Dossier</a></td>
               </tr>
@@ -160,7 +168,7 @@
                 <td class="num">2034-04-16 <small>(0 comp)</small></td>
                 <td class="num">2024-05-22 <small>(0 comp)</small></td>
                 <td class="num">10.6y <small>(EU)</small></td>
-                <td><span class="drug-chip chip-warn">IPAY 2026 (66% off)</span></td>
+                <td><span class="drug-chip chip-warn">IPAY 2026 (−66% vs 2023 list)</span></td>
                 <td class="num"><strong>59</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/jardiance">Dossier</a></td>
               </tr>
@@ -171,7 +179,7 @@
                 <td class="num">2039-06-14 <small>(0 comp)</small></td>
                 <td class="num">2032-09-15 <small>(0 comp)</small></td>
                 <td class="num">9.3y <small>(EU)</small></td>
-                <td><span class="drug-chip chip-info">Eligible (2032)</span></td>
+                <td><span class="drug-chip chip-info">Age model (2032)</span></td>
                 <td class="num"><strong>57</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/mounjaro">Dossier</a></td>
               </tr>
@@ -182,7 +190,7 @@
                 <td class="num">2035-12-03 <small>(0 comp)</small></td>
                 <td class="num">2025-07-17 <small>(0 comp)</small></td>
                 <td class="num">10.4y <small>(EU)</small></td>
-                <td><span class="drug-chip chip-info">Eligible (2028)</span></td>
+                <td><span class="drug-chip chip-info">Age model (2028)</span></td>
                 <td class="num"><strong>52</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/keytruda">Dossier</a></td>
               </tr>
@@ -193,7 +201,7 @@
                 <td class="num">2036-11-08 <small>(0 comp)</small></td>
                 <td class="num">2028-06-21 <small>(0 comp)</small></td>
                 <td class="num">8.4y <small>(EU)</small></td>
-                <td><span class="drug-chip chip-warn">IPAY 2028 (37% off)</span></td>
+                <td><span class="drug-chip chip-warn">IPAY 2028 (−37% vs 2025 gross)</span></td>
                 <td class="num"><strong>61</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/biktarvy">Dossier</a></td>
               </tr>
@@ -204,7 +212,7 @@
                 <td class="num">2026-03-29 <small>(4 comp)</small></td>
                 <td class="num">2023-06-21 <small>(2 comp)</small></td>
                 <td class="num">13.7y <small>(EU)</small></td>
-                <td><span class="drug-chip chip-warn">IPAY 2027 (48% off)</span></td>
+                <td><span class="drug-chip chip-warn">IPAY 2027 (−48% vs 2024 list)</span></td>
                 <td class="num"><strong>83</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/xtandi">Dossier</a></td>
               </tr>
@@ -215,7 +223,7 @@
                 <td class="num">2021-08-07 <small>(6 comp)</small></td>
                 <td class="num">2019-01-16 <small>(11 comp)</small></td>
                 <td class="num">2.7y <small>(EU)</small></td>
-                <td><span class="drug-chip chip-warn">IPAY 2026 (66% off)</span></td>
+                <td><span class="drug-chip chip-warn">IPAY 2026 (−66% vs 2023 list)</span></td>
                 <td class="num"><strong>27</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/stelara">Dossier</a></td>
               </tr>
@@ -226,7 +234,7 @@
                 <td class="num">2036-02-02 <small>(0 comp)</small></td>
                 <td class="num">2029-04-26 <small>(0 comp)</small></td>
                 <td class="num">6.8y <small>(EU)</small></td>
-                <td><span class="drug-chip chip-info">Eligible (2033)</span></td>
+                <td><span class="drug-chip chip-info">Age model (2033)</span></td>
                 <td class="num"><strong>50</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/skyrizi">Dossier</a></td>
               </tr>
@@ -237,7 +245,7 @@
                 <td class="num">2035-11-13 <small>(0 comp)</small></td>
                 <td class="num">2027-09-26 <small>(0 comp)</small></td>
                 <td class="num">8.1y <small>(EU)</small></td>
-                <td><span class="drug-chip chip-info">Eligible (2031)</span></td>
+                <td><span class="drug-chip chip-info">Age model (2031)</span></td>
                 <td class="num"><strong>57</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/dupixent">Dossier</a></td>
               </tr>
@@ -248,7 +256,7 @@
                 <td class="num">2036-12-01 <small>(5 comp)</small></td>
                 <td class="num">2022-11-21 <small>(12 comp)</small></td>
                 <td class="num">14.0y <small>(EU)</small></td>
-                <td><span class="drug-chip chip-neutral">Not eligible</span></td>
+                <td><span class="drug-chip chip-neutral">Outside screen</span></td>
                 <td class="num"><strong>38</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/eylea">Dossier</a></td>
               </tr>
@@ -259,7 +267,7 @@
                 <td class="num">2034-02-08 <small>(2 comp)</small></td>
                 <td class="num">2026-11-09 <small>(1 comp)</small></td>
                 <td class="num">10.3y <small>(EU)</small></td>
-                <td><span class="drug-chip chip-warn">IPAY 2027 (50% off)</span></td>
+                <td><span class="drug-chip chip-warn">IPAY 2027 (−50% vs 2024 list)</span></td>
                 <td class="num"><strong>83</strong>/100</td>
                 <td><a class="btn btn-xs" href="/drugs/ibrance">Dossier</a></td>
               </tr>
@@ -270,17 +278,31 @@
         <nav class="drug-pagination" id="drug-pagination" aria-label="Drug list pagination" hidden></nav>
       </section>
 
+        <p class="sec-sub">Looking up a single product? Search by brand or ingredient, then open a dossier such as <a class="text-link" href="/drugs/eliquis">Eliquis</a> to review the sources behind the table. For batch queries, use the <a class="text-link" href="/#pharma-mcp">pharma MCP endpoints</a>. Dates are research leads only. Verify individual records before drawing conclusions about market entry.</p>
       <section class="drug-cta-band drug-cta-sandbox" aria-labelledby="screener-mcp-heading">
         <div class="cta-sandbox-top">
           <div>
-            <h2 id="screener-mcp-heading">Query all 74 fields live via MCP</h2>
-            <p>Install the hosted Global G3 MCP server in one click ($0.04/dossier; free tier previews up to 15 dossiers/run) to pull patent numbers, Paragraph IV ANDAs, Health Canada CSP checks, and named EU biosimilars.</p>
+            <h2 id="screener-mcp-heading">Check one drug with Apify MCP</h2>
+            <p>Ask for one Ozempic record. Check FDA application 209637, then compare the Canadian and EU records. The base price is $0.04 per dossier. Review your Apify budget before running.</p>
           </div>
-          <a class="btn secondary-light" href="/#pharma-mcp">View JSON &amp; npx config</a>
+          <a class="btn secondary-light" href="https://apify.com/nsfclabs/global-g3-matrix">Try Global G3 on Apify</a>
         </div>
         <div data-mcp-sandbox data-brand="Ozempic" data-ing="Semaglutide" data-server="g3"></div>
       </section>
+    <!-- guides --><section class="drug-section" id="guides"><div class="drug-sec-head"><h2>Drug comparison guides</h2></div><div class="drug-rel-grid"><a class="drug-rel-card" href="/drugs/tradjenta"><strong>Tradjenta</strong><span>Linagliptin</span><small>US model · 2037-12-08</small></a><a class="drug-rel-card" href="/drugs/xarelto"><strong>Xarelto</strong><span>Rivaroxaban</span><small>US model · 2034-08-17</small></a><a class="drug-rel-card" href="/drugs/enbrel"><strong>Enbrel</strong><span>Etanercept</span><small>US model · 2010-11-02</small></a><a class="drug-rel-card" href="/drugs/humira"><strong>Humira</strong><span>Adalimumab</span><small>US model · 2028-02-24</small></a><a class="drug-rel-card" href="/drugs/trulicity"><strong>Trulicity</strong><span>Dulaglutide</span><small>US model · 2026-09-18</small></a><a class="drug-rel-card" href="/drugs/trelegy-ellipta"><strong>Trelegy Ellipta</strong><span>Fluticasone Furoate / Umeclidinium Bromide / Vilanterol Trifenatate</span><small>US model · 2031-04-11</small></a><a class="drug-rel-card" href="/drugs/farxiga"><strong>Farxiga</strong><span>Dapagliflozin</span><small>US model · 2041-10-01</small></a><a class="drug-rel-card" href="/drugs/revlimid"><strong>Revlimid</strong><span>Lenalidomide</span><small>US model · 2028-03-08</small></a><a class="drug-rel-card" href="/drugs/januvia"><strong>Januvia</strong><span>Sitagliptin Phosphate</span><small>US model · 2027-05-24</small></a><a class="drug-rel-card" href="/drugs/prolia"><strong>Prolia</strong><span>Denosumab</span><small>US model · 2022-06-01</small></a><a class="drug-rel-card" href="/drugs/vyndamax"><strong>Vyndamax</strong><span>Tafamidis</span><small>US model · 2035-08-31</small></a><a class="drug-rel-card" href="/drugs/imbruvica"><strong>Imbruvica</strong><span>Ibrutinib</span><small>US model · 2035-04-24</small></a><a class="drug-rel-card" href="/drugs/jakafi"><strong>Jakafi</strong><span>Ruxolitinib Phosphate</span><small>US model · 2029-03-22</small></a><a class="drug-rel-card" href="/drugs/opdivo"><strong>Opdivo</strong><span>Nivolumab</span><small>US model · 2031-04-13</small></a><a class="drug-rel-card" href="/drugs/repatha"><strong>Repatha</strong><span>Evolocumab</span><small>US model · 2028-09-24</small></a><a class="drug-rel-card" href="/drugs/orencia"><strong>Orencia</strong><span>Abatacept</span><small>US model · 2028-12-15</small></a><a class="drug-rel-card" href="/drugs/verzenio"><strong>Verzenio</strong><span>Abemaciclib</span><small>US model · 2039-07-11</small></a><a class="drug-rel-card" href="/drugs/xolair"><strong>Xolair</strong><span>Omalizumab</span><small>US model · 2015-06-20</small></a></div></section><!-- /guides --></div>
+<section id="research-pack" aria-labelledby="rp-h">
+  <div class="wrap rp-row">
+    <div class="rp-copy">
+      <h2 id="rp-h">IPAY 2029 &amp; global patent cliffs</h2>
+      <p class="rp-lead">Screen 77 FDA applications (42 with modeled US expiry after Jan 1, 2029; $34.37B in 2024 Medicare spend) in one 7-tab Excel workbook and 5 CSVs, with 1,626 US matches, 571 US/Canada/EU records (74 fields), and CMS 2026–2028 price history.</p>
+      <p class="rp-meta">Dec 31, 2026 snapshot · 2024 spending · Single analyst · Pay once. <span data-pack-fulfill>Checkout via Payhip (NSFC Labs offer on NextGen Minds Press storefront).</span></p>
     </div>
+    <div class="rp-actions">
+      <a class="rp-cta" data-pack-cta href="https://payhip.com/b/38gSp" target="_blank" rel="noopener noreferrer">Buy Excel + CSV · $39</a>
+      <a class="rp-sample" data-analytics-event="dataset_cta" href="/drugs/sample.csv" download>Free sample · 5 rows</a>
+    </div>
+  </div>
+</section>
   </main>
 
   <div class="drawer-backdrop" id="drug-drawer-backdrop" hidden></div>
@@ -290,11 +312,12 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <span>&copy; 2026 NSFC Labs. Public federal data reference &mdash; not legal or investment advice.</span>
+      <span>&copy; 2027 NSFC Labs. Public federal data reference &mdash; not legal or investment advice.</span>
       <div class="footer-links">
         <a href="/drugs">Drug Screener</a>
+        <a href="/compare">Compare Drugs</a>
         <a href="/privacy">Privacy Policy</a>
-        <a href="https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix" target="_blank" rel="noopener">Glama Directory</a>
+        <a href="https://apify.com/nsfclabs/global-g3-matrix" target="_blank" rel="noopener">Global G3 on Apify</a>
         <a href="https://apify.com/nsfclabs" target="_blank" rel="noopener">Apify Store</a>
         <a href="mailto:support@nsfc.app">support@nsfc.app</a>
       </div>

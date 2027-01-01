@@ -19,7 +19,7 @@
       name: 'nsfclabs-global-g3',
       label: 'Global G3 (13 DBs)',
       slug: 'nsfclabs/global-g3-matrix',
-      url: 'https://mcp.apify.com/?actors=nsfclabs/global-g3-matrix',
+      url: 'https://mcp.apify.com/?tools=nsfclabs/global-g3-matrix',
       glama: 'https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix',
       apify: 'https://apify.com/nsfclabs/global-g3-matrix',
       cliServer: 'global-g3-matrix',
@@ -29,7 +29,7 @@
       name: 'nsfclabs-us-fda',
       label: 'US FDA (6 DBs)',
       slug: 'nsfclabs/us-fda-patent-cliff',
-      url: 'https://mcp.apify.com/?actors=nsfclabs/us-fda-patent-cliff',
+      url: 'https://mcp.apify.com/?tools=nsfclabs/us-fda-patent-cliff',
       glama: 'https://glama.ai/mcp/connectors/app.nsfc/us-fda-patent-cliff',
       apify: 'https://apify.com/nsfclabs/us-fda-patent-cliff',
       cliServer: 'us-fda-patent-cliff',
@@ -39,7 +39,7 @@
       name: 'nsfclabs-health-canada',
       label: 'Health Canada (4 DBs)',
       slug: 'nsfclabs/health-canada-patent-cliff',
-      url: 'https://mcp.apify.com/?actors=nsfclabs/health-canada-patent-cliff',
+      url: 'https://mcp.apify.com/?tools=nsfclabs/health-canada-patent-cliff',
       glama: 'https://glama.ai/mcp/connectors/app.nsfc/health-canada-patent-cliff',
       apify: 'https://apify.com/nsfclabs/health-canada-patent-cliff',
       cliServer: 'health-canada-patent-cliff',
@@ -49,7 +49,7 @@
       name: 'nsfclabs-us-canada',
       label: 'US–Canada Arbitrage (10 DBs)',
       slug: 'nsfclabs/us-canada-loe-arbitrage',
-      url: 'https://mcp.apify.com/?actors=nsfclabs/us-canada-loe-arbitrage',
+      url: 'https://mcp.apify.com/?tools=nsfclabs/us-canada-loe-arbitrage',
       glama: 'https://glama.ai/mcp/connectors/app.nsfc/us-canada-loe-arbitrage',
       apify: 'https://apify.com/nsfclabs/us-canada-loe-arbitrage',
       cliServer: 'us-canada-loe-arbitrage',
@@ -59,7 +59,7 @@
       name: 'nsfclabs-us-eu',
       label: 'US–EU Arbitrage (9 DBs)',
       slug: 'nsfclabs/us-eu-loe-arbitrage',
-      url: 'https://mcp.apify.com/?actors=nsfclabs/us-eu-loe-arbitrage',
+      url: 'https://mcp.apify.com/?tools=nsfclabs/us-eu-loe-arbitrage',
       glama: 'https://glama.ai/mcp/connectors/app.nsfc/us-eu-loe-arbitrage',
       apify: 'https://apify.com/nsfclabs/us-eu-loe-arbitrage',
       cliServer: 'us-eu-loe-arbitrage',
@@ -69,7 +69,7 @@
       name: 'nsfclabs-pharma-suite',
       label: 'All 5 endpoints',
       slug: 'nsfclabs/global-g3-matrix,nsfclabs/us-fda-patent-cliff,nsfclabs/health-canada-patent-cliff,nsfclabs/us-canada-loe-arbitrage,nsfclabs/us-eu-loe-arbitrage',
-      url: 'https://mcp.apify.com/?actors=nsfclabs/global-g3-matrix,nsfclabs/us-fda-patent-cliff,nsfclabs/health-canada-patent-cliff,nsfclabs/us-canada-loe-arbitrage,nsfclabs/us-eu-loe-arbitrage',
+      url: 'https://mcp.apify.com/?tools=nsfclabs/global-g3-matrix,nsfclabs/us-fda-patent-cliff,nsfclabs/health-canada-patent-cliff,nsfclabs/us-canada-loe-arbitrage,nsfclabs/us-eu-loe-arbitrage',
       glama: 'https://glama.ai/mcp/connectors/app.nsfc/global-g3-matrix',
       apify: 'https://apify.com/nsfclabs',
       cliServer: 'all',
@@ -173,12 +173,12 @@
     const label = ing ? `${brand} (${ing})` : brand;
 
     if (style === 'arbitrage') {
-      return `Use the Global G3 Pharma Patent Cliff MCP tool to compare US FDA, Health Canada, and EU EMA exclusivity dates for ${label}. Highlight cross-border LOE spread in years, live ex-US generics or biosimilars while the US remains sole-source, and any Health Canada CSP (+2yr) s.116(4) lapse flags.`;
+      return `Run one lookup with maxResults 1 and query "${brand}". Use the Global G3 Pharma Patent Cliff MCP tool to compare US FDA, Health Canada, and EU EMA exclusivity dates for ${label}. Highlight cross-border LOE spread in years, live ex-US generics or biosimilars while the US remains sole-source, and CSP dates. Mark s.116(4) questions for Health Canada review.`;
     }
     if (style === 'ira') {
-      return `Use the Global G3 Pharma Patent Cliff & IRA Matrix MCP tool to pull the CMS Medicare Part D and Part B spending profile for ${label}. Report 2024 federal spend, beneficiary count, IRA IPAY negotiation cycle or statutory eligibility year, 30-day negotiated MFP discount, and estimated annual revenue at risk before US patent LOE.`;
+      return `Run one lookup with maxResults 1 and query "${brand}". Use the Global G3 Pharma Patent Cliff & IRA Matrix MCP tool to pull the CMS Medicare Part D and Part B spending profile for ${label}. Report the spending year and each published 30-day MFP by IPAY with its comparison basis. Label age dates as preliminary. Never infer losses from gross spend.`;
     }
-    return `Run the Global G3 Pharma Patent Cliff & IRA Matrix MCP tool for "${brand}"${ing ? ` (${ing})` : ''}. Return the US FDA NDA/BLA patents & Paragraph IV challenges, Health Canada CSP (+2yr) & marketed generics, EU EMA centralized biosimilars/generics, and CMS Medicare Part D/B IRA revenue at risk.`;
+    return `With maxResults 1 and query "${brand}", run the Global G3 Pharma Patent Cliff & IRA Matrix MCP tool for "${brand}"${ing ? ` (${ing})` : ''}. Return the modeled US dates and Paragraph IV signals, Health Canada CSP (+2yr) & marketed generics, EU EMA centralized biosimilars/generics, and published CMS Medicare prices with their comparison years.`;
   }
 
   function escHtml(v) {
@@ -214,14 +214,14 @@
           </a>
         </div>
         <div class="mcp-steps-note">
-          <span><strong>2-step setup:</strong> 1. Click Install (OAuth signs in with Apify's free monthly credits). 2. Paste the prompt below into Claude, Cursor, or VS Code.</span>
+          <span><strong>2-step setup:</strong> Sign in with Apify, then paste the prompt into your MCP client. Keep maxResults at 1 for your first lookup.</span>
         </div>
         <div class="prompt-sandbox-box">
           <div class="prompt-sandbox-head">
             <div class="prompt-presets" role="group" aria-label="Prompt focus for ${brand}">
-              <button type="button" class="prompt-preset-btn active" data-style="full" aria-pressed="true">Full 74-field dossier</button>
+              <button type="button" class="prompt-preset-btn active" data-style="full" aria-pressed="true">Three-market dossier</button>
               <button type="button" class="prompt-preset-btn" data-style="arbitrage" aria-pressed="false">US vs CA/EU gap</button>
-              <button type="button" class="prompt-preset-btn" data-style="ira" aria-pressed="false">Medicare IRA risk</button>
+              <button type="button" class="prompt-preset-btn" data-style="ira" aria-pressed="false">Medicare prices</button>
             </div>
             <button type="button" class="btn btn-xs prompt-copy-btn" id="${idPrefix}-copy">Copy prompt</button>
           </div>

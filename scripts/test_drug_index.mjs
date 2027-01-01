@@ -188,7 +188,7 @@ test('drawer HTML renderer escapes untrusted strings against XSS and formats pro
   assert.equal(html.includes('<img src=x'), false, 'raw HTML tag must be escaped');
   assert.equal(html.includes('<script>'), false, 'raw script tag must be escaped');
   assert.ok(html.includes('&lt;img src=x onerror=alert(1)&gt;'));
-  assert.ok(html.includes('Included in Full 74-Field Dossier'));
+  assert.ok(html.includes('Query on Apify MCP'));
   assert.ok(html.includes('$1.25B'));
 
   const ozempic = indexData.drugs.find((d) => d.id === 'ozempic');

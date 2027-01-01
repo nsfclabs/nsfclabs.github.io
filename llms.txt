@@ -1,0 +1,18 @@
+# NSFC Labs
+
+> Independent developer tools and public-data research. Verify records with the cited agencies. Screening dates are not predictions of launch dates.
+
+## Pharma data
+- [Compare two drugs](https://labs.nsfc.app/compare) for modeled dates, competitor counts and a single-record Apify example.
+- [Global G3 on Apify](https://apify.com/nsfclabs/global-g3-matrix)
+- [n8n workflow and API examples](https://github.com/nsfclabs/pharma-mcp/tree/main/examples)
+- [Drug screener](https://labs.nsfc.app/drugs): Search the 571-product snapshot and browse 12 full dossiers and 18 comparison guides.
+- [Pharma MCP servers](https://labs.nsfc.app/#pharma-mcp): Five hosted endpoints, coverage and configuration instructions.
+- [Platform catalog](https://labs.nsfc.app/.well-known/ai-catalog.json)
+
+## Developer tools
+- [Free browser extensions](https://labs.nsfc.app/#browser-tools): HeaderVault, TabVault and MCPGuard.
+- [MCPAudit](https://mcpaudit.nsfc.app/): Local tool schema token estimates.
+- [GeoFix](https://geo.nsfc.app/): AI search readiness for public websites.
+- [Sprint Debrief for Jira](https://labs.nsfc.app/sprint-debrief)
+- [Privacy](https://labs.nsfc.app/privacy)

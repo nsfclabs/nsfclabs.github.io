@@ -1,0 +1,5 @@
+ENHANCEMENT_PLAN.md
+scripts/test_*.mjs
+.DS_Store
+
+scripts/*.py

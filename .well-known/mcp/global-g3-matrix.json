@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "app.nsfc/global-g3-matrix",
-  "title": "Global Pharma Patent Cliff & IRA Matrix (US, EU, Canada)",
-  "description": "Joins 13 public US FDA, CMS Medicare Part D & B, Health Canada, and EU EMA databases into a single trilateral loss-of-exclusivity dossier per drug.",
-  "version": "1.0.0",
-  "websiteUrl": "https://labs.nsfc.app",
+  "title": "Global G3 Matrix | Drug Patent Expiry & Medicare IRA",
+  "description": "Compare US, Canada and EU drug patent dates, competition and Medicare prices by brand or ingredient.",
+  "version": "1.0.1",
+  "websiteUrl": "https://labs.nsfc.app/drugs",
   "repository": {
     "url": "https://github.com/nsfclabs/pharma-mcp",
     "source": "github"
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?actors=nsfclabs/global-g3-matrix",
+      "url": "https://mcp.apify.com/?tools=nsfclabs/global-g3-matrix",
       "supportedProtocolVersions": [
         "2025-11-25",
         "2025-06-18",
@@ -20,5 +20,14 @@
         "2024-11-05"
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "com.pulsemcp/remotes": [
+      {
+        "url": "https://mcp.apify.com/?tools=nsfclabs/global-g3-matrix",
+        "authentication": "oauth",
+        "cost": "free_tier"
+      }
+    ]
+  }
 }

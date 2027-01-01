@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "app.nsfc/health-canada-patent-cliff",
-  "title": "Health Canada Patent Cliff & CSP Intelligence",
-  "description": "Joins the Health Canada Patent Register, Certificates of Supplementary Protection (CSP), 8-year Data Protection, and live DPD generics.",
-  "version": "1.0.0",
-  "websiteUrl": "https://labs.nsfc.app",
+  "title": "Health Canada Drug Patents, CSP & Generic Competition",
+  "description": "Search Health Canada by drug name or DIN for patents, CSP dates and marketed generic matches.",
+  "version": "1.0.1",
+  "websiteUrl": "https://labs.nsfc.app/#pharma-mcp",
   "repository": {
     "url": "https://github.com/nsfclabs/pharma-mcp",
     "source": "github"
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com/?actors=nsfclabs/health-canada-patent-cliff",
+      "url": "https://mcp.apify.com/?tools=nsfclabs/health-canada-patent-cliff",
       "supportedProtocolVersions": [
         "2025-11-25",
         "2025-06-18",
@@ -20,5 +20,14 @@
         "2024-11-05"
       ]
     }
-  ]
+  ],
+  "_meta": {
+    "com.pulsemcp/remotes": [
+      {
+        "url": "https://mcp.apify.com/?tools=nsfclabs/health-canada-patent-cliff",
+        "authentication": "oauth",
+        "cost": "free_tier"
+      }
+    ]
+  }
 }

@@ -66,9 +66,9 @@ for (const drug of featured) {
         <div class="cta-sandbox-top">
           <div>
             <h2 id="mcp-sandbox-heading">Query ${escText(drug.brand)} live via MCP</h2>
-            <p>Connect the 13-database Global G3 MCP server to Cursor, VS Code, or Claude Desktop in one click, then paste the ${escText(drug.brand)} prompt below ($0.04/dossier; free tier previews up to 15 dossiers/run).</p>
+            <p>Use the prompt below to request one record. Check the application and dosage form before running a larger query. Apify base rate $0.04 per dossier.</p>
           </div>
-          <a class="btn secondary-light" href="/drugs">Screen all 571 drugs</a>
+          <a class="btn secondary-light" href="https://apify.com/nsfclabs/global-g3-matrix">Try Global G3 on Apify</a>
         </div>
         <div data-mcp-sandbox data-brand="${escAttr(drug.brand)}" data-ing="${escAttr(drug.ing)}" data-server="g3"></div>
       </section>`;

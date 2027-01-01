@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Builds the public zero-login drug screener index (`nsfclabs-site/data/g3-index.json`)
- * and private full 74-field snapshot (`../data/g3_full_snapshot.json`) directly from
+ * and private full snapshot (`../data/g3_full_snapshot.json`) directly from
  * the 13-database Global G3 Pharma Patent Cliff & IRA Matrix engine.
  *
  * Usage: node nsfclabs-site/scripts/build_drug_index.mjs
@@ -185,8 +185,8 @@ export function buildPublicRecord(item, usedIds) {
   const spreadY = Number.isFinite(Number(item.globalLoeSpreadYears))
     ? Math.round(Number(item.globalLoeSpreadYears) * 10) / 10
     : 0;
-  const iraStatus = mapIraStatus(item);
-  const iraDisc = Number.isFinite(Number(item.iraNegotiatedDiscountPct))
+  const iraStatus = item.iraSelectionStatus?.startsWith('EXCLUDED_IPAY_') ? 'excluded' : mapIraStatus(item);
+  const iraDisc = item.iraNegotiatedDiscountPct != null && Number.isFinite(Number(item.iraNegotiatedDiscountPct))
     ? Math.round(Number(item.iraNegotiatedDiscountPct))
     : null;
   const iraYr = Number(item.iraSelectedIpayYear) || Number(item.iraEligibleYear) || null;
@@ -281,7 +281,7 @@ async function main() {
         'US FDA NDA/BLA application numbers, Orange Book compound vs. peripheral patent cliff split, Paragraph IV ANDA counts',
         'Health Canada DIN, Certificate of Supplementary Protection (+2yr) expiry & Patent Act s.116(4) lapse status, named marketed generics',
         'EU EMA product number, named centralized biosimilars/generics & statutory exclusivity basis',
-        'CMS Part D vs. Part B spend split, beneficiary counts, YoY growth, 30-day negotiated MFP dollar amount & estimated Medicare revenue at risk',
+        'CMS Part D vs. Part B spend split, beneficiary counts, YoY growth, 30-day negotiated MFP dollar amount where available',
       ],
     },
     drugs,

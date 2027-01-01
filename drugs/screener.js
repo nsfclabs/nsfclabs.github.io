@@ -52,21 +52,22 @@
   function iraLabel(drug) {
     const st = drug.iraStatus || 'none';
     if (st === 'ipay_2026') {
-      return { text: drug.iraDisc ? `IPAY 2026 (${drug.iraDisc}% off)` : 'IPAY 2026', cls: 'chip-warn' };
+      return { text: drug.iraDisc ? `IPAY 2026 (−${drug.iraDisc}% vs 2023 list)` : 'IPAY 2026', cls: 'chip-warn' };
     }
     if (st === 'ipay_2027') {
-      return { text: drug.iraDisc ? `IPAY 2027 (${drug.iraDisc}% off)` : 'IPAY 2027', cls: 'chip-warn' };
+      return { text: drug.iraDisc ? `IPAY 2027 (−${drug.iraDisc}% vs 2024 list)` : 'IPAY 2027', cls: 'chip-warn' };
     }
     if (st === 'ipay_2028') {
-      return { text: drug.iraDisc ? `IPAY 2028 (${drug.iraDisc}% off)` : 'IPAY 2028', cls: 'chip-warn' };
+      return { text: drug.iraDisc ? `IPAY 2028 (−${drug.iraDisc}% vs 2025 gross)` : 'IPAY 2028', cls: 'chip-warn' };
     }
     if (st === 'ipay_selected') {
       return { text: 'IRA Selected', cls: 'chip-warn' };
     }
+    if (st === 'excluded') return { text: 'No 2028 MFP', cls: 'chip-neutral' };
     if (st === 'eligible') {
-      return { text: drug.iraYr ? `Eligible (${drug.iraYr})` : 'IRA Eligible', cls: 'chip-info' };
+      return { text: drug.iraYr ? `Age model (${drug.iraYr})` : 'Age screen', cls: 'chip-info' };
     }
-    return { text: 'Not eligible', cls: 'chip-neutral' };
+    return { text: 'Outside screen', cls: 'chip-neutral' };
   }
 
   function buildSearchHaystack(d) {
@@ -185,7 +186,7 @@
   function buildDrugPrompt(drug) {
     const name = drug.brand || drug.ing;
     const ing = drug.ing ? ` (${drug.ing})` : '';
-    return `Run the Global G3 Pharma Patent Cliff & IRA Matrix MCP tool for "${name}"${ing}. Return the US FDA NDA/BLA patents & Paragraph IV challenges, Health Canada CSP (+2yr) & marketed generics, EU EMA centralized biosimilars/generics, and CMS Medicare Part D/B IRA revenue at risk.`;
+    return `With maxResults 1 and query "${name}", run the Global G3 Pharma Patent Cliff & IRA Matrix MCP tool for "${name}"${ing}. Return the modeled US dates and Paragraph IV signals, Health Canada CSP dates and competitor matches, EU EMA centralized biosimilars/generics, and CMS Medicare Part D/B IRA published price history.`;
   }
 
   function parseUrlState(searchStr) {
@@ -223,7 +224,7 @@
           ? `<span class="tl-fill ${m.tone}" style="width:${Math.max(4, pct)}%"></span><span class="tl-dot ${m.tone}" style="left:${pct}%"></span>`
           : `<span class="tl-empty">Not listed</span>`;
         const iraTick = iraPct != null
-          ? `<span class="tl-ira-mark" style="left:${iraPct}%" title="CMS IRA ${escHtml(drug.iraYr)}"></span>`
+          ? `<span class="tl-ira-mark" style="left:${iraPct}%" title="${drug.iraStatus === 'eligible' ? 'Age model' : 'CMS IPAY'} ${escHtml(drug.iraYr)}"></span>`
           : '';
         return `
           <div class="tl-row">
@@ -237,7 +238,7 @@
       .join('');
 
     const legend = iraPct != null
-      ? `<div class="tl-legend"><span>2018</span><span>2026</span><span>2034</span><span>2044</span><span class="tl-legend-ira">IRA ${escHtml(drug.iraYr)}</span></div>`
+      ? `<div class="tl-legend"><span>2018</span><span>2026</span><span>2034</span><span>2044</span><span class="tl-legend-ira">${drug.iraStatus === 'eligible' ? 'Age model' : 'IPAY'} ${escHtml(drug.iraYr)}</span></div>`
       : `<div class="tl-legend"><span>2018</span><span>2026</span><span>2034</span><span>2044</span></div>`;
 
     return `<div class="tl-box">${rows}${legend}</div>`;
@@ -249,8 +250,8 @@
       ? `<div class="drawer-alt">Also marketed as: ${escHtml(drug.alt.join(', '))}</div>`
       : '';
     const flags = [];
-    if (drug.dualCliff) flags.push('Dual cliff: CMS IRA negotiation hits before US patent LOE');
-    if (drug.exUsOpen) flags.push('Live generic/biosimilar competition outside the US while US remains sole-source');
+    if (drug.dualCliff) flags.push(drug.iraStatus.startsWith('ipay_') ? 'First published IPAY precedes modeled US expiry' : 'Age-model year precedes modeled US expiry');
+    if (drug.exUsOpen) flags.push('Competitors matched outside the US only');
     if (drug.p4) flags.push('Active US FDA Paragraph IV generic patent challenge on file');
     if (drug.shortage) flags.push('Active drug shortage flag in US FDA or EU EMA catalog');
     if (drug.orphan) flags.push('Designated EU Orphan medicinal product (10-year exclusivity)');
@@ -264,7 +265,7 @@
           'US FDA NDA/BLA numbers, Orange Book compound vs. peripheral patent cliff split, Paragraph IV ANDA counts',
           'Health Canada DIN, CSP (+2yr) expiry & s.116(4) lapse check, named marketed generics',
           'EU EMA product ID, named centralized biosimilars/generics & exclusivity basis',
-          'CMS Part D vs. Part B spend split, beneficiary counts, YoY growth, 30-day MFP price & revenue at risk',
+          'CMS Part D vs. Part B spend split, beneficiary counts, YoY growth, 30-day MFP price where available',
         ];
 
     const mcpApi = (typeof globalThis !== 'undefined' && globalThis.NSFC_MCP) || null;
@@ -283,10 +284,8 @@
 
     const secondaryDossierNote = drug.slug
       ? `<p class="drawer-free-note">Complete 13-database snapshot is published free for ${escHtml(drug.brand)}. Open the full dossier page or install the MCP server to query live updates.</p>`
-      : `<p class="drawer-lock-lead">Full 74-field regulatory breakdown for <strong>${escHtml(drug.brand)}</strong> is served live via MCP ($0.04/dossier on Apify/Glama; free tier previews up to 15 dossiers/run) or as part of the full ${escHtml(meta ? meta.totalDrugs : 571)}-drug CSV export:</p>`;
+      : `<p class="drawer-lock-lead">Query <strong>${escHtml(drug.brand)}</strong> on Apify with maxResults 1. Check the matched application and source dates before exporting more rows.</p>`;
 
-    const mailSubject = encodeURIComponent(`Full ${meta ? meta.totalDrugs : 571}-Drug G3 Dataset Inquiry (${drug.brand})`);
-    const mailBody = encodeURIComponent(`Hi NSFC Labs,\n\nI previewed ${drug.brand} (${drug.ing}) on labs.nsfc.app/drugs and would like access to the full 74-field ${meta ? meta.totalDrugs : 571}-drug CSV/Excel dataset.`);
 
     return `
       <div class="drawer-head">
@@ -334,17 +333,19 @@
       <div class="drawer-lock-card">
         <div class="drawer-lock-head">
           <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>
-          <span>${drug.slug ? '1-Click MCP Install &amp; Live Prompt' : 'Included in Full 74-Field Dossier'}</span>
+          <span>${drug.slug ? '1-Click MCP Install &amp; Live Prompt' : 'Query on Apify MCP'}</span>
         </div>
         ${secondaryDossierNote}
         ${drug.slug ? '' : `<ul class="drawer-lock-list">${lockedList.map((x) => `<li>${escHtml(x)}</li>`).join('')}</ul>`}
         ${sandboxHtml}
         <div class="drawer-sublinks">
+          <a href="/compare?a=${encodeURIComponent(drug.id)}">Compare with another drug</a>
+          <span>&middot;</span>
           <a href="/#pharma-mcp">JSON &amp; npx config</a>
           <span>&middot;</span>
-          <a href="https://apify.com/nsfclabs/global-g3-matrix" target="_blank" rel="noopener">Apify Store</a>
+          <a href="https://apify.com/nsfclabs/global-g3-matrix" target="_blank" rel="noopener">Try Global G3 on Apify</a>
           <span>&middot;</span>
-          <a href="mailto:support@nsfc.app?subject=${mailSubject}&amp;body=${mailBody}">Request 571-drug CSV</a>
+          ${'<a href="#research-pack">View $39 pack</a>'}
         </div>
       </div>
     `;
@@ -513,7 +514,7 @@
             <td colspan="9">
               <div class="drug-empty-box">
                 <p><strong>No drugs match "${escHtml(state.query)}".</strong></p>
-                <p>Search covers 571 trilateral molecules matched across US FDA, Health Canada, and EU EMA. Try searching by generic name (like <code>semaglutide</code>) or reset filters.</p>
+                <p>Search covers 571 trilateral records matched across US FDA, Health Canada, and EU EMA. Try searching by generic name (like <code>semaglutide</code>) or reset filters.</p>
                 <button class="btn btn-xs" type="button" id="drug-reset-empty">Reset search &amp; filters</button>
               </div>
             </td>
@@ -683,6 +684,23 @@
 
     if (backdropEl) {
       backdropEl.addEventListener('click', closeDrawer);
+    }
+
+    if (drawerBody) {
+      drawerBody.addEventListener('click', (e) => {
+        const anchor = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+        if (!anchor) return;
+        const hash = anchor.getAttribute('href') || '';
+        const targetId = hash.slice(1);
+        if (!targetId) return;
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        e.preventDefault();
+        closeDrawer();
+        requestAnimationFrame(() => {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
     }
 
     document.addEventListener('keydown', (e) => {

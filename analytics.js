@@ -117,6 +117,12 @@
     return 'other';
   }
 
+  function normalizeSource(tag) {
+    if (SOURCE_SET.has(tag)) return tag;
+    if (['chatgpt.com','chat.openai.com','claude.ai','perplexity.ai'].includes(tag)) return matchReferrerHost(tag);
+    return null;
+  }
+
   function classifySource(opts) {
     const search = String((opts && opts.search) || '');
     const referrer = String((opts && opts.referrer) || '');
@@ -126,13 +132,13 @@
     try {
       const q = new URLSearchParams(search);
       const rawUtm = (q.get('utm_source') || '').trim().toLowerCase();
-      if (SOURCE_SET.has(rawUtm)) utm = rawUtm;
+      utm = normalizeSource(rawUtm);
     } catch (_) {}
 
     const refUrl = parseUrlSafe(referrer);
     if (!utm && refUrl && refUrl.origin === origin) {
       const refUtm = (refUrl.searchParams.get('utm_source') || '').trim().toLowerCase();
-      if (SOURCE_SET.has(refUtm)) utm = refUtm;
+      utm = normalizeSource(refUtm);
     }
 
     if (utm) return utm;
@@ -171,7 +177,12 @@
 
     if (url.origin === base) {
       const p = url.pathname.replace(/\/+$/, '') || '/';
-      if (p === '/dataset' || p.startsWith('/dataset/')) {
+      if (
+        p === '/dataset' ||
+        p.startsWith('/dataset/') ||
+        p === '/drugs/sample.csv' ||
+        url.hash === '#research-pack'
+      ) {
         out.push('dataset_cta');
         if (inLockedCard) out.push('locked_cta');
       } else if (inLockedCard && (p === '/' || p === '/index.html') && url.hash === '#pharma-mcp') {
@@ -188,7 +199,8 @@
       out.push('outbound', 'apify');
       if (inLockedCard) out.push('locked_cta');
     } else if (host === 'payhip.com' || host.endsWith('.payhip.com')) {
-      out.push('outbound', 'payhip', 'dataset_cta');
+      out.push('outbound', 'payhip');
+      if (url.pathname !== '/b/38gSp') out.push('dataset_cta');
       if (inLockedCard) out.push('locked_cta');
     } else if (host === 'github.com' || host.endsWith('.github.com')) {
       out.push('outbound', 'github');
@@ -501,7 +513,6 @@
         const hasStaticExt = /\.\w+$/.test(parsed.pathname.replace(/\.html$/, ''));
         if (
           parsed.pathname !== window.location.pathname &&
-          !parsed.hash &&
           !hasStaticExt &&
           (tracker.source !== 'direct' || tracker.mode === 'test' || tracker.debug)
         ) {
