@@ -143,7 +143,7 @@
         mcpServers: {
           [srv.name]: {
             command: 'npx',
-            args: ['-y', 'github:nsfclabs/pharma-mcp', '--server', srv.cliServer],
+            args: ['-y', '@nsfclabs/pharma-mcp', '--server', srv.cliServer],
             env: {
               APIFY_TOKEN: 'YOUR_APIFY_TOKEN',
             },

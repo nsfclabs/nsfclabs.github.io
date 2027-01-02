@@ -66,7 +66,7 @@ test('buildConfigJson generates valid JSON for bearer, oauth, and Claude Desktop
   const stdio = JSON.parse(mcp.buildConfigJson('suite', 'stdio'));
   const entry = stdio.mcpServers['nsfclabs-pharma-suite'];
   assert.equal(entry.command, 'npx');
-  assert.deepEqual(entry.args, ['-y', 'github:nsfclabs/pharma-mcp', '--server', 'all']);
+  assert.deepEqual(entry.args, ['-y', '@nsfclabs/pharma-mcp', '--server', 'all']);
   assert.equal(entry.env.APIFY_TOKEN, 'YOUR_APIFY_TOKEN');
 });
 
